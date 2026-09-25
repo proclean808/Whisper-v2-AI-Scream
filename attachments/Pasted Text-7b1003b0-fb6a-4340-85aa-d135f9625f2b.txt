@@ -1,0 +1,538 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "artifact": {
+    "name": "TurboPro MonoRepo",
+    "kind": "build-handoff",
+    "version": "0.1.2",
+    "researchCut": "2026-09-13",
+    "status": "GO_FOR_VERTICAL_SLICE",
+    "integrationCut": "2026-09-13T23:13:00-07:00",
+    "note": "0.1.2 finishes the interrupted ChatGPT Work patch: vLLM serving fingerprint on the evidence contract, recordSchema aliases/defaults, expanded 90-day plan names, adapter priority ranks. Doctrine unchanged. vLLM is inference runtime, not an agent/model/workflow/verifier/authority."
+  },
+  "productDefinition": {
+    "category": "federated agentic software factory",
+    "preciseCategory": "vendor-neutral multi-builder software-production control plane",
+    "oneSentence": "A GitHub-centered, Turborepo-accelerated control plane that dispatches interchangeable builders into isolated workspaces, scopes their authority, normalizes their outputs, verifies their evidence, and promotes only qualified changes.",
+    "standalone": true,
+    "not": [
+      "a coding model",
+      "a chat wrapper",
+      "one indiscriminate physical mega-repository",
+      "permission-by-connectivity",
+      "a replacement for GitHub, Turborepo, code intelligence, CI, or sandbox providers"
+    ]
+  },
+  "decisions": {
+    "repositoryModel": "federated-synthetic-monorepo",
+    "sourceOfTruth": "github",
+    "runtimeAuthority": "capability-grant-service",
+    "runtimeState": "durable-workflow-ledger",
+    "taskGraph": "turborepo-with-generic-executor-interface",
+    "protocols": {
+      "agentTasksAndArtifacts": "A2A",
+      "toolsAndContext": "MCP",
+      "proceduralPackages": "Agent Skills"
+    },
+    "codeIntelligence": { "default": "Sourcebot", "optional": "Sourcegraph" },
+    "skillAcquisition": ["ClawHub", "Git repositories"],
+    "skillTrust": "quarantine-and-qualify",
+    "inferenceRuntime": "vllm-or-vendor-openai-compatible",
+    "attentionLayer": "jarvis-style-optional-after-vertical-slice",
+    "modelIdentity": "four-field-naming-standard"
+  },
+  "lifecycle": {
+    "happyPath": ["REGISTERED","ACQUIRED","QUALIFIED","GRANTED","RUNNING","PROPOSED","VERIFIED","MERGEABLE","MERGED","RELEASED"],
+    "exceptionStates": ["BLOCKED","REJECTED","STALE","CONFLICTED","FAILED","REVOKED","CANCELED"],
+    "unknownPolicy": "fail-closed-no-blind-retry"
+  },
+  "repoTopology": {
+    "apps": ["console","api"],
+    "services": ["dispatcher","webhook-ingest","evidence-verifier"],
+    "packages": ["contracts","adapter-sdk","adapters/codex","adapters/claude-code","adapters/grok-build","adapters/hermes","adapters/openhands","adapters/github","git-ops","workspace","policy","evidence","catalog","code-intel","task-graph","router","evals","attention"],
+    "infra": ["sandbox","github-app","oidc","runners","storage","vllm"],
+    "docs": ["adr","threat-model","operator-runbooks"]
+  },
+  "workspaceManifest": {
+    "filename": "workspace.manifest.yaml",
+    "requiredFields": ["schemaVersion","workspaceId","repositories[].host","repositories[].owner","repositories[].name","repositories[].commit","repositories[].mountPath","repositories[].accessClass","repositories[].taskGraphAdapter","allowedDependencyEdges[]","signature"],
+    "forbidden": ["floating-branch-after-plan","plaintext-secrets","implicit-cross-repo-read"]
+  },
+  "buildEnvelope": {
+    "requiredFieldGroups": {
+      "identity": ["schemaVersion","taskId","attemptId","traceId","requestedBy","createdAt"],
+      "source": ["repositories","baseCommit","workspaceManifestDigest","dependencyGraphDigest"],
+      "scope": ["pathAllow","pathDeny","objectives","acceptanceTests","forbiddenChanges","publicExposure","riskSignals"],
+      "authority": ["grantId","capabilities","environments","secretRefs","egressPolicy","expiresAt"],
+      "builder": ["adapterId","adapterVersion","provider","model","harnessVersion","declaredCapabilities","providerOrigin","endpointJurisdiction","modelLicense","weightAvailability","servingFingerprintDigest"],
+      "execution": ["spendClass","routingDecisionId","imageDigest","cpu","memory","timeout","tokenBudget","costBudget","retryPolicy"],
+      "context": ["instructionDigests","sourceIndexSnapshot","stateCapsuleDigest"],
+      "output": ["branchNamespace","patchFormat","artifactFormats","requiredEvidence","pullRequestPolicy"]
+    }
+  },
+  "evidencePackage": {
+    "required": ["manifest","eventStream","toolReceipts","commandReceipts","exitCodes","changedFileManifest","patch","testResults","artifactDigests","environmentDigest","instructionDigests","redactionReport","costAndLatency","verifierResult","servingFingerprint","fourFieldModelIdentity"],
+    "conditional": ["screenshots","browserTrace","sbom","provenanceAttestation","deploymentReceipt"],
+    "contentAddressed": true
+  },
+  "adapterCapabilities": ["inspect","plan","mutate","test","browser","deploy","stream","interrupt","resume","subagents","artifacts","pullRequest","sandbox"],
+  "initialAdapters": [
+    {"id":"codex","phase":1,"mode":["process","cloud-pr"],"priority":"P0","priorityRank":10},
+    {"id":"claude-code","phase":1,"mode":["process"],"priority":"P0","priorityRank":10},
+    {"id":"grok-build","phase":1,"mode":["process","headless-ci"],"priority":"P0","priorityRank":10},
+    {"id":"gemini-cli","phase":1,"mode":["process","headless-ci"],"priority":"P0","priorityRank":20},
+    {"id":"perplexity","phase":1,"mode":["agent-api","research-evidence","provider-router"],"priority":"P0","priorityRank":25},
+    {"id":"kimi-code","phase":2,"mode":["process","acp"],"priority":"P0","priorityRank":30},
+    {"id":"deepseek","phase":2,"mode":["responses-api","anthropic-api","qualified-harness"],"priority":"P0","priorityRank":30},
+    {"id":"qwen-code","phase":2,"mode":["process","headless-ci","sdk"],"priority":"P0","priorityRank":30},
+    {"id":"zai-glm","phase":2,"mode":["pi-coding-agent","qualified-harness"],"priority":"P0","priorityRank":35},
+    {"id":"minimax","phase":2,"mode":["qualified-harness","openhands"],"priority":"P0","priorityRank":40},
+    {"id":"hermes","phase":2,"mode":["gateway","process"],"priority":"P1","priorityRank":50},
+    {"id":"openhands","phase":2,"mode":["agent-server"],"priority":"P1","priorityRank":50},
+    {"id":"github-copilot","phase":3,"mode":["issue-pr"],"priority":"P2","priorityRank":80},
+    {"id":"jules","phase":3,"mode":["session-api"],"priority":"P2","priorityRank":85},
+    {"id":"manus","phase":3,"mode":["export-import-capsule"],"priority":"P2","priorityRank":90}
+  ],
+  "adapterPriorityRule": "Lower rank ships first. Phase 1 Domestic P0 (10-25) before China/open (30-40). Hermes/OpenHands 50. Copilot/Jules/Manus 80-90. Rank is integration order, not quality.",
+  "sourcePools": {
+    "domestic": {
+      "displayName": "Domestic",
+      "members": ["codex","claude-code","grok-build","gemini-cli","perplexity"],
+      "note": "Perplexity defaults to research, evidence, and provider routing; mutation requires a separate qualified coding harness grant."
+    },
+    "chinaOpen": {
+      "displayName": "China / open",
+      "members": ["kimi-code","deepseek","zai-glm","qwen-code","minimax"],
+      "note": "Provider origin, endpoint jurisdiction, harness license, model license, and weight availability are recorded separately."
+    },
+    "routingFields": ["capability","verified-performance","cost","latency","data-residency","egress-policy","model-license"]
+  },
+  "spendClasses": {
+    "SWARM": {
+      "pattern": "multiple-inexpensive-or-self-hosted-workers",
+      "verification": "deterministic-aggregation-plus-cheap-or-sampled-review",
+      "typicalWork": ["indexing","discovery","boilerplate","documentation","test-generation","lint-fixes","classification","small-refactors","low-risk-backlog"]
+    },
+    "STANDARD": {
+      "pattern": "one-best-fit-worker-plus-independent-reviewer",
+      "verification": "independent-evidence-verifier",
+      "typicalWork": ["bounded-features","ordinary-bug-fixes","internal-tools","normal-pull-requests"]
+    },
+    "FLAGSHIP": {
+      "pattern": "top-eligible-builder-plus-top-independent-verifier",
+      "verification": "flagship-independent-verification-and-full-evidence",
+      "typicalWork": ["public-output","customer-facing-output","security","authentication","payments","releases","migrations","high-blast-radius","executive-demos","scrutinized-work"]
+    },
+    "escalationTriggers": ["public-exposure","regulated-or-sensitive-data","authentication-payment-or-security-code","destructive-migration","broad-dependency-impact","low-test-coverage","uncertain-evidence","repeated-failure","cross-repository-mutation","human-important-flag"],
+    "downgradeAuthority": "policy-or-human-only"
+  },
+  "mvp": {
+    "demo": "A low-risk maintenance issue routes to inexpensive Swarm capacity from either source pool; a public or security-sensitive issue routes to the Flagship class with a top builder and independent top verifier. Both use the same evidence contract and protected pull-request path.",
+    "workstreams": ["control","git","adapters","spend-router","escalation-policy","evals","task-graph","context","policy","evidence","console"],
+    "productionBlockers": ["short-lived-credentials","protected-branch-and-merge-policy","independent-evidence-verification","idempotent-external-actions","durable-state-recovery","sandbox-isolation","prompt-injection-fixtures","secret-exfiltration-fixtures"]
+  },
+  "ninetyDayPlanName": "Protected-PR vertical slice then federation (M1-M5)",
+  "milestones": [
+    {"id":"M1","days":"1-10","name":"Contracts and control skeleton","outcome":"ADRs, threat model, JSON schemas, GitHub App, durable task ledger, legal/name screen"},
+    {"id":"M2","days":"11-30","name":"Protected-PR vertical slice","outcome":"Worktrees, three builders (two Domestic + one Swarm/vLLM), Turborepo affected graph, Sourcebot snapshot, Evidence Package on a protected PR"},
+    {"id":"M3","days":"31-55","name":"Isolation, grants, spend classes","outcome":"Sandbox, OIDC, attestations, capability grants, SWARM/STANDARD/FLAGSHIP router, ride-along hooks (no Jarvis product yet)"},
+    {"id":"M4","days":"56-75","name":"Federation and skill quarantine","outcome":"workspace.manifest.yaml hydration, state capsules, A2A, skill promotion, four-field identity on every attempt"},
+    {"id":"M5","days":"76-90","name":"Pilot telemetry and release path","outcome":"Cloud/export adapters, merge queue, SBOM/provenance, operator docs, cost-per-verified-change dashboard"}
+  ],
+  "acceptanceGates": [
+    "every mutating tool call references an active capability grant",
+    "concurrent workers cannot cross workspace, secret, process, or cache boundaries",
+    "an independent verifier can rehydrate immutable source and reproduce required checks",
+    "duplicate events cannot create duplicate branches, PRs, deployments, or external writes",
+    "issue-to-release trace is unbroken",
+    "generated, executed, verified, merged, and deployed remain distinct statuses",
+    "a builder can be removed without changing shared task, policy, or evidence contracts",
+    "service restart does not lose task state and ambiguous effects become BLOCKED",
+    "authority and supply-chain red-team fixtures pass"
+  ],
+  "namingStandard": {
+    "id": "four-field-model-identity",
+    "fields": [
+      {"id":"providerOrigin","meaning":"company / legal origin of the service"},
+      {"id":"endpointJurisdiction","meaning":"region of the API or GPU box that actually ran the tokens"},
+      {"id":"modelLicense","meaning":"license of the weights or API terms; hosted ≠ open"},
+      {"id":"weightAvailability","meaning":"api-only | downloadable-weights | self-hosted-image"}
+    ],
+    "rule": "Pool membership is not quality and not authority. All four fields are required on every attempt."
+  },
+  "planes": {
+    "worker": "replaceable builder adapters",
+    "control": "TurboPro grant / ledger / evidence / spend / merge",
+    "attention": "Jarvis-style ride-along (not v0)",
+    "inference": "vLLM or vendor API behind OpenAI-compatible base_url"
+  },
+  "servingFingerprint": {
+    "why": "The same Hugging Face id behaves differently across weights, tokenizer, quantization, precision, parallelism, and sampling.",
+    "required": ["engine","engineVersion","modelId","revisionOrWeightDigest","tokenizerId","tokenizerRevision","quantization","dtype","tensorParallelSize","pipelineParallelSize","maxModelLen","sampling","toolCallParser","structuredOutputBackend","baseUrlHostDigest"],
+    "samplingRequired": ["temperature","top_p","top_k","seed","max_tokens"],
+    "engineEnum": ["vllm","vendor-api","llama.cpp","ollama","sglang","trt-llm","unknown"],
+    "notAuthority": true
+  },
+  "vllmServingConfig": {
+    "$id": "turbopro.vllmServingConfig.v1",
+    "commandTemplate": "vllm serve {modelId} --revision {revision} --quantization {quantization} --dtype {dtype} --tensor-parallel-size {tp} --max-model-len {maxModelLen} --enable-auto-tool-choice --tool-call-parser {toolCallParser} --structured-outputs-config.backend {structuredOutputBackend}",
+    "defaults": {
+      "engine": "vllm",
+      "dtype": "auto",
+      "quantization": "none",
+      "tensorParallelSize": 1,
+      "pipelineParallelSize": 1,
+      "toolCallParser": "hermes",
+      "structuredOutputBackend": "xgrammar",
+      "gpuMemoryUtilization": 0.9
+    },
+    "isNot": ["agent","model","workflow-engine","verifier","authority"]
+  },
+  "recordSchema": {
+    "id": "turbopro.record.v1",
+    "aliases": {
+      "task": ["job","mission","issue"],
+      "attempt": ["run","try","replay"],
+      "grant": ["capabilityGrant","lease","authority"],
+      "builder": ["adapter","worker","harness"],
+      "verifier": ["independentVerifier","reviewer"],
+      "envelope": ["buildEnvelope","request"],
+      "evidence": ["evidencePackage","bundle"],
+      "spendClass": ["serviceClass","tier"],
+      "pool": ["sourcePool"],
+      "serving": ["servingFingerprint","runtimeFingerprint","vllmConfig"]
+    },
+    "defaults": {
+      "schemaVersion": "1",
+      "spendClass": "STANDARD",
+      "unknownPolicy": "fail-closed-no-blind-retry",
+      "skillVersion": null,
+      "skillVersionForbidden": ["latest","*"],
+      "engine": "vendor-api",
+      "quantization": "none",
+      "tensorParallelSize": 1,
+      "downgradeAuthority": "policy-or-human-only",
+      "attentionLayer": "off"
+    }
+  },
+  "adrs": [
+    {"id":"ADR-001","decision":"Standalone and vendor-neutral; all builders are adapters."},
+    {"id":"ADR-002","decision":"Federated/synthetic workspace by default."},
+    {"id":"ADR-003","decision":"GitHub holds code/review history; durable ledger holds runtime state."},
+    {"id":"ADR-004","decision":"Turborepo for JS/TS graphs; generic executor for polyglot."},
+    {"id":"ADR-005","decision":"A2A for tasks/artifacts, MCP for tools, Agent Skills for procedures."},
+    {"id":"ADR-006","decision":"A capability grant — not connector presence — is the unit of authority."},
+    {"id":"ADR-007","decision":"Every proposed change carries a content-addressed Evidence Package."},
+    {"id":"ADR-008","decision":"Sourcebot default; Sourcegraph optional."},
+    {"id":"ADR-009","decision":"ClawHub/Git skills enter quarantine; registry is not trust."},
+    {"id":"ADR-010","decision":"Manus begins as export/state-capsule only."},
+    {"id":"ADR-011","decision":"Domestic and China/open are source pools; origin/region/license/weights are separate fields."},
+    {"id":"ADR-012","decision":"Every task gets SWARM, STANDARD, or FLAGSHIP; models cannot self-downgrade."},
+    {"id":"ADR-013","decision":"Public/security/high-blast work requires flagship builder + independent flagship verifier."},
+    {"id":"ADR-014","decision":"vLLM is a replaceable inference runtime behind OpenAI-compatible base_url; not an adapter and not authority."},
+    {"id":"ADR-015","decision":"Jarvis-style attention is a console multiplier after the vertical slice; it does not gate merge."},
+    {"id":"ADR-016","decision":"Every attempt records providerOrigin, endpointJurisdiction, modelLicense, weightAvailability."},
+    {"id":"ADR-017","decision":"Every Evidence Package includes a servingFingerprint. Model id alone is insufficient."},
+    {"id":"ADR-018","decision":"recordSchema aliases are documentation only; persisted records use canonical keys."}
+  ],
+  "brandKit": {
+    "productName": "TurboPro",
+    "productLine": "MonoRepo",
+    "doNotShipAs": ["AutoPilot","Turborepo","TurboClaw","APTM"],
+    "consoleWorkingTitle": "Factory",
+    "surfaces": {"bg":"#0a0a0b","surface":"#121214","fg":"#f4f4f5
+
+Your handoff is directionally strong, but it is **not valid JSON and is not yet a valid JSON Schema document**. Treat it as a product/architecture manifest, then split it into: (1) a canonical handoff instance and (2) versioned JSON Schemas for the record types it declares.
+
+The underlying choices—protected PR promotion, independently reproducible evidence, capability-scoped authority, immutable source references, and a separate inference plane—form a coherent vertical-slice boundary. GitHub can enforce PR approval and required-status-check workflows on protected branches, which fits the proposed merge gate. [1][2]
+
+## Immediate blockers
+
+1. **The supplied JSON is truncated and syntactically incomplete.**  
+   It ends inside `brandKit.surfaces.fg` (`"#f4f4f5`) and never closes the enclosing objects. It cannot be parsed or validated as-is.
+
+2. **`$schema` is being used as if this document were a schema.**  
+   `"$schema": "https://json-schema.org/draft/2020-12/schema"` declares that the document itself follows the JSON Schema meta-schema, but your body contains domain data (`artifact`, `decisions`, `milestones`) rather than schema keywords such as `type`, `properties`, and `required`. Draft 2020-12 is appropriate for defining the actual schemas you need, but this file should instead be an instance validated *by* a TurboPro handoff schema. [3][4]
+
+3. **Some declared contracts need concrete, enforceable schemas.**  
+   `recordSchema`, `servingFingerprint`, `workspaceManifest`, `BuildEnvelope`, Evidence Package, capability grant, and ledger event should become first-class versioned contracts—not just arrays of intended fields.
+
+4. **“Independent verifier” needs a machine-checkable separation rule.**  
+   At minimum, a verifier must differ from the builder by adapter deployment identity and credential/grant identity; for FLAGSHIP, require a distinct execution environment and ideally a distinct provider or serving endpoint policy.
+
+## Recommended repository layout
+
+```text
+turbopro/
+  apps/
+    console/
+    api/
+  services/
+    dispatcher/
+    webhook-ingest/
+    evidence-verifier/
+  packages/
+    contracts/
+      schemas/
+        handoff.v1.schema.json
+        task.v1.schema.json
+        attempt.v1.schema.json
+        capability-grant.v1.schema.json
+        build-envelope.v1.schema.json
+        evidence-package.v1.schema.json
+        serving-fingerprint.v1.schema.json
+        workspace-manifest.v1.schema.json
+        verifier-result.v1.schema.json
+      src/
+        generated/
+        canonicalize.ts
+        digest.ts
+        validate.ts
+    adapter-sdk/
+    adapters/
+      codex/
+      claude-code/
+      grok-build/
+      gemini-cli/
+      perplexity/
+      github/
+    policy/
+    evidence/
+    workspace/
+    git-ops/
+    task-graph/
+    router/
+    evals/
+  infra/
+    github-app/
+    oidc/
+    runners/
+    sandbox/
+    storage/
+    vllm/
+  docs/
+    adr/
+    threat-model/
+    operator-runbooks/
+```
+
+Keep schemas in `packages/contracts/schemas`, generate TypeScript types and runtime validators from them, and reject any inbound or persisted record that does not validate against an explicitly supported `schemaVersion`.
+
+## Contract corrections
+
+### Canonical terminology
+
+Your ADR-018 is the right doctrine: aliases are documentation-only. Persist only canonical keys:
+
+| Concept | Persisted key | Do not persist as alternate |
+|---|---|---|
+| Unit of requested work | `task` | `job`, `mission`, `issue` |
+| One execution | `attempt` | `run`, `try`, `replay` |
+| Scoped authorization | `grant` | `lease`, `authority` |
+| Execution integration | `builder` | `worker`, `harness` |
+| Reproduction/check actor | `verifier` | `reviewer` |
+| Work specification | `buildEnvelope` | `request` |
+| Audit output | `evidencePackage` | `bundle` |
+
+Aliases are useful in the console and SDK ergonomics, but accepting them on write complicates hashing, signatures, replay, and auditability.
+
+### Hashing and signatures
+
+Specify canonical serialization before you sign or digest anything:
+
+- Use **RFC 8785 JSON Canonicalization Scheme (JCS)** for JSON records.
+- Digest canonical JSON using `sha256:<lowercase-hex>`.
+- Include `schemaVersion` in every signed or hashed record.
+- Sign the `workspace.manifest.yaml` as canonical JSON after YAML parsing and schema validation; never sign raw YAML bytes if semantic equivalence matters.
+- Bind Evidence Package digests to the immutable repo commits, workspace-manifest digest, active grant ID, builder identity, and serving fingerprint digest.
+
+A useful invariant is:
+
+$$
+\text{attemptDigest} = H(\text{canonicalTask} \parallel \text{immutableSource} \parallel \text{grant} \parallel \text{builder} \parallel \text{servingFingerprint})
+$$
+
+The verifier should recompute all derivable digests rather than trust values supplied by a builder.
+
+## Essential schema example
+
+Use the Draft 2020-12 schema declaration inside actual schema files, not inside your architecture manifest. Draft 2020-12 supports modern vocabularies and is suitable for these versioned validation contracts. [3]
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.turbopro.dev/serving-fingerprint.v1.schema.json",
+  "title": "TurboPro Serving Fingerprint v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "engine",
+    "engineVersion",
+    "modelId",
+    "revisionOrWeightDigest",
+    "tokenizerId",
+    "tokenizerRevision",
+    "quantization",
+    "dtype",
+    "tensorParallelSize",
+    "pipelineParallelSize",
+    "maxModelLen",
+    "sampling",
+    "toolCallParser",
+    "structuredOutputBackend",
+    "baseUrlHostDigest"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1" },
+    "engine": {
+      "enum": [
+        "vllm",
+        "vendor-api",
+        "llama.cpp",
+        "ollama",
+        "sglang",
+        "trt-llm",
+        "unknown"
+      ]
+    },
+    "engineVersion": { "type": "string", "minLength": 1 },
+    "modelId": { "type": "string", "minLength": 1 },
+    "revisionOrWeightDigest": { "type": "string", "minLength": 1 },
+    "tokenizerId": { "type": "string", "minLength": 1 },
+    "tokenizerRevision": { "type": "string", "minLength": 1 },
+    "quantization": { "type": "string", "minLength": 1 },
+    "dtype": { "type": "string", "minLength": 1 },
+    "tensorParallelSize": { "type": "integer", "minimum": 1 },
+    "pipelineParallelSize": { "type": "integer", "minimum": 1 },
+    "maxModelLen": { "type": "integer", "minimum": 1 },
+    "sampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["temperature", "top_p", "top_k", "seed", "max_tokens"],
+      "properties": {
+        "temperature": { "type": "number", "minimum": 0 },
+        "top_p": { "type": "number", "minimum": 0, "maximum": 1 },
+        "top_k": { "type": "integer", "minimum": -1 },
+        "seed": { "type": ["integer", "null"] },
+        "max_tokens": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "toolCallParser": { "type": ["string", "null"] },
+    "structuredOutputBackend": { "type": ["string", "null"] },
+    "baseUrlHostDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    }
+  }
+}
+```
+
+## Capability-grant minimum
+
+Make the capability grant short-lived, path-bound, environment-bound, and revocable. It should be the only artifact that allows a mutating action.
+
+```json
+{
+  "schemaVersion": "1",
+  "grantId": "grant_01J...",
+  "taskId": "task_01J...",
+  "attemptId": "attempt_01J...",
+  "issuedAt": "2026-09-13T00:00:00Z",
+  "expiresAt": "2026-09-13T00:30:00Z",
+  "subject": {
+    "adapterId": "claude-code",
+    "deploymentId": "runner-usw2-17",
+    "workloadIdentity": "spiffe://turbopro/runner/claude-code"
+  },
+  "workspaceManifestDigest": "sha256:...",
+  "capabilities": ["repository.read", "workspace.write", "git.branch.create"],
+  "constraints": {
+    "repositoryIds": ["github:acme/payments-api"],
+    "pathAllow": ["packages/billing/**"],
+    "pathDeny": [".github/workflows/**", "infra/prod/**"],
+    "environmentIds": ["sandbox:attempt_01J..."],
+    "egressPolicyId": "egress-none",
+    "maxExternalWrites": 1
+  },
+  "revocationEpoch": 7,
+  "signature": {
+    "algorithm": "Ed25519",
+    "keyId": "turbopro-grants-2026q3",
+    "value": "..."
+  }
+}
+```
+
+Enforce grants at every mutating boundary: filesystem write, Git ref creation, PR creation, deployment invocation, secret minting, artifact publishing, and external HTTP write.
+
+## Evidence and verification
+
+The Evidence Package should be a **manifest of immutable blobs**, not a large unbounded JSON payload. Store logs, patches, screenshots, SBOMs, browser traces, and artifacts separately in content-addressed storage; store only digests, media types, byte sizes, and retention classifications in the manifest.
+
+Required verifier checks:
+
+- Rehydrate each repository at the exact commit declared by the workspace manifest.
+- Recalculate source, graph, instruction, environment, and artifact digests.
+- Confirm the patch changes only allowed paths and creates no forbidden files.
+- Validate every tool and command receipt against its active grant and execution window.
+- Re-run required deterministic checks in a verifier-owned environment.
+- Confirm builder/verifier independence according to spend-class policy.
+- Verify redaction and secret-scanning results before PR publication.
+- Mark ambiguity `BLOCKED`, never “retry automatically.”
+
+For protected branches, configure the verifier result and policy result as required checks; GitHub requires configured required checks to complete successfully, be skipped, or be neutral before protected-branch changes proceed. [2][5]
+
+## Vertical-slice scope
+
+M2 should be intentionally narrower than the handoff implies:
+
+| Include in M2 | Defer after M2 |
+|---|---|
+| GitHub App installation and webhook ingestion | Cross-provider cloud export adapters |
+| One repository and one isolated worktree per attempt | Full federated multi-repository hydration |
+| Two process adapters plus one vLLM-backed Swarm adapter | Full adapter matrix and ACP compatibility |
+| Path-scoped grant enforcement | Fine-grained enterprise policy language |
+| Turborepo `affected` graph capture | Generic polyglot executor orchestration |
+| Content-addressed Evidence Package manifest | Browser traces, deployment receipts, SBOM/provenance for every task |
+| Independent replay verifier | Full flagship verifier marketplace |
+| Protected PR creation only after checks pass | Automated merge queue and production deployment |
+
+Do not let vLLM leak across planes: it belongs only in `infra/vllm` and the optional Swarm adapter runtime. The adapter must still provide the standard builder interface, while its Evidence Package records the complete serving fingerprint. This preserves the rule that a serving runtime is neither authority nor verification.
+
+## M2 acceptance tests
+
+Make these executable fixtures, not prose gates:
+
+1. **No grant, no mutation:** a builder can read the workspace but cannot write a file, create a branch, create a PR, or call a deployment endpoint without a live grant.
+2. **Scope escape:** writing outside `pathAllow`, mounting an undeclared repository, or accessing an unapproved secret fails and emits a denial receipt.
+3. **Replay:** a second worker rehydrates the commits and reproduces required test results from the Evidence Package.
+4. **Idempotency:** delivering the same webhook ten times produces exactly one task, one attempt, one branch, and one PR.
+5. **Verifier separation:** a builder identity cannot submit its own verifier result.
+6. **Fingerprint integrity:** modifying sampling, tokenizer revision, quantization, or base URL host invalidates the serving fingerprint digest.
+7. **Fail closed:** a runner crash after a potentially external action transitions the attempt to `BLOCKED` until an explicit reconciliation confirms the action state.
+8. **Injection resistance:** malicious issue text and repository files cannot expand paths, capabilities, egress policy, tool permissions, or secret visibility.
+
+## Implementation order
+
+1. Finish and parse the handoff as a normal JSON instance; remove its top-level Draft 2020-12 `$schema`.
+2. Create schemas for `Task`, `Attempt`, `Grant`, `WorkspaceManifest`, `BuildEnvelope`, `EvidencePackage`, `ServingFingerprint`, and `VerifierResult`.
+3. Implement canonicalization, validation, digesting, signing, and append-only ledger writes before integrating a builder.
+4. Add GitHub App webhook ingestion with idempotency keys and exact commit pinning.
+5. Implement one process adapter and the verifier before a second or third adapter.
+6. Add protected-PR publication only after the verifier emits a signed pass result.
+7. Add the vLLM Swarm adapter last in M2, recording its serving fingerprint but granting it no special authority.
+
+The clean architectural spine is: **GitHub owns code and review; the ledger owns runtime truth; grants own authority; schemas own interoperability; evidence owns promotion; adapters remain replaceable.**
+
+Citations:
+[1] Managing a branch protection rule https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule
+[2] About protected branches https://docs.github.com/repositories/configuring-branches-and-merges-in-your-repository/defining-the-mergeability-of-pull-requests/about-protected-branches
+[3] Draft 2020-12 https://json-schema.org/draft/2020-12
+[4] website/pages/specification.md at main · json-schema-org/ ... https://github.com/json-schema-org/website/blob/main/pages/specification.md
+[5] Status checks https://docs.github.com/en/pull-requests/reference/status-checks
+[6] schema https://json-schema.org/draft/2020-12/schema
+[7] JSON Schema 2020-12 https://www.learnjsonschema.com/2020-12/
+[8] Troubleshooting required status checks https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks
+[9] JSON Schema Validation: A Vocabulary for Structural ... https://www.ietf.org/archive/id/draft-bhutton-json-schema-validation-01.html
+[10] draft 2020-12 https://ajv.js.org/json-schema.html
+[11] Example - JSON Schema Specification Version Selection https://docs.json-everything.net/schema/examples/version-selection/

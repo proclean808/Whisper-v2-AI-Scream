@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.turbopro.dev/handoff.v1.schema.json",
+  "title": "TurboFlow architecture handoff instance",
+  "description": "Product/architecture manifest. Not a runtime record. Validated as an instance of this schema.",
+  "type": "object",
+  "required": [
+    "artifact",
+    "productDefinition",
+    "decisions",
+    "lifecycle",
+    "repoTopology"
+  ],
+  "properties": {
+    "artifact": {
+      "type": "object",
+      "required": [
+        "name",
+        "kind",
+        "version",
+        "status"
+      ],
+      "properties": {
+        "name": {
+          "const": "TurboFlow MonoRepo"
+        },
+        "kind": {
+          "const": "build-handoff"
+        },
+        "version": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "GO_FOR_VERTICAL_SLICE",
+            "DRAFT",
+            "BLOCKED"
+          ]
+        },
+        "researchCut": {
+          "type": "string"
+        },
+        "integrationCut": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "productDefinition": {
+      "type": "object"
+    },
+    "decisions": {
+      "type": "object"
+    },
+    "lifecycle": {
+      "type": "object"
+    },
+    "repoTopology": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

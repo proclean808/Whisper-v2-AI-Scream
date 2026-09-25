@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://proclean808.local/aptm/evidence.schema.json",
+  "title": "APTM cross-vendor evidence layer",
+  "description": "Append-only ledger. One event object per line in JSONL, or an envelope with events[].",
+  "oneOf": [
+    { "$ref": "#/$defs/envelope" },
+    { "$ref": "#/$defs/event" }
+  ],
+  "$defs": {
+    "executor": {
+      "type": "string",
+      "enum": ["cursor", "codex", "claude", "manus", "openclaw", "hermes", "copilot", "human"]
+    },
+    "actor": {
+      "type": "object",
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": { "enum": ["human", "agent"] },
+        "id": { "type": "string" },
+        "model": { "type": "string" },
+        "executor": { "$ref": "#/$defs/executor" }
+      }
+    },
+    "skillPin": {
+      "type": "object",
+      "required": ["slug", "version"],
+      "properties": {
+        "slug": { "type": "string" },
+        "version": { "type": "string", "not": { "const": "latest" } },
+        "digest": { "type": "string", "description": "sri sha256 of the skill pack" }
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "required": ["schema", "generatedAt", "host", "events"],
+      "properties": {
+        "schema": { "const": "aptm.evidence.v1" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "host": { "type": "string" },
+        "runtime": { "$ref": "#/$defs/runtime" },
+        "events": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/event" }
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["ok", "discoveredAt", "tools"],
+      "properties": {
+        "ok": { "type": "boolean" },
+        "discoveredAt": { "type": "string", "format": "date-time" },
+        "codexPrimaryRuntimeRoot": { "type": ["string", "null"] },
+        "codexPrimaryRuntimePython": { "type": ["string", "null"] },
+        "workspace": { "type": "string" },
+        "tools": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "path": { "type": ["string", "null"] },
+              "version": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["id", "ts", "type", "leaseId"],
+      "properties": {
+        "id": { "type": "string" },
+        "ts": { "type": "string", "format": "date-time" },
+        "leaseId": { "type": "string" },
+        "actor": { "$ref": "#/$defs/actor" },
+        "type": {
+          "enum": [
+            "runtime.probe",
+            "lease.open",
+            "lease.deny",
+            "file.write",
+            "cmd",
+            "skill.use",
+            "mcp.call",
+            "lease.close",
+            "lease.abort",
+            "attest.issue",
+            "policy.violation"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "lease.open" } } },
+          "then": {
+            "required": ["paths", "executor", "skills", "ref"],
+            "properties": {
+              "paths": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+              "executor": { "$ref": "#/$defs/executor" },
+              "skills": { "type": "array", "items": { "$ref": "#/$defs/skillPin" } },
+              "ref": { "type": "string" },
+              "worktree": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "lease.deny" } } },
+          "then": {
+            "required": ["reason"],
+            "properties": {
+              "reason": {
+                "enum": [
+                  "path_overlap",
+                  "unpinned_skill",
+                  "denied_path",
+                  "mcp_not_allowed",
+                  "lease_expired",
+                  "missing_trailer"
+                ]
+              },
+              "detail": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "file.write" } } },
+          "then": {
+            "required": ["path", "sha256"],
+            "properties": {
+              "path": { "type": "string" },
+              "sha256": { "type": "string" },
+              "bytes": { "type": "integer" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "cmd" } } },
+          "then": {
+            "required": ["argv", "exit"],
+            "properties": {
+              "argv": { "type": "array", "items": { "type": "string" } },
+              "exit": { "type": "integer" },
+              "cwd": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "attest.issue" } } },
+          "then": {
+            "required": ["predicateType"],
+            "properties": {
+              "predicateType": { "type": "string" },
+              "digest": { "type": "string" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

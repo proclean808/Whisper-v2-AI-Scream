@@ -1,0 +1,20 @@
+{
+  "plane": "control_and_evidence",
+  "layers": {
+    "executors": ["cursor", "codex", "claude-code", "manus", "openclaw", "hermes", "copilot"],
+    "isolation": ["conductor-worktrees", "git-worktree", "docker-optional"],
+    "task_graph": ["turborepo", "nx", "bit-later"],
+    "skills": ["clawhub", "agentskills.io"],
+    "search": ["sourcebot", "sourcegraph-later"],
+    "provenance": ["slsa", "github-artifact-attestations", "sigstore"]
+  },
+  "v0_freeze": {
+    "task_graph": "turborepo",
+    "isolation": "git-worktree",
+    "search": "sourcebot",
+    "skills": "agentskills SKILL.md pinned from clawhub",
+    "provenance": "github-artifact-attestations",
+    "ui": "none — Conductor or Cursor is the pane"
+  },
+  "out_of_v0": ["nx", "bit", "strapi", "a2a", "warpbuild", "safeguard.sh", "grok-sandbox"]
+}

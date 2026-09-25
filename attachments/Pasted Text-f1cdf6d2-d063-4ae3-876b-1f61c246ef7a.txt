@@ -1,0 +1,111 @@
+That’s a review of the 0.1.2 dump you pasted into ChatGPT — not a new product, not a schema, not a repo.
+Three things it got right:
+The chat paste cut off inside brandKit.surfaces.fg ("#f4f4f5). Unparseable. The on-disk file was already complete.
+"$schema": "https://json-schema.org/draft/2020-12/schema" on a manifest is wrong. That’s the meta-schema. Domain data is an instance.
+servingFingerprint, grant, envelope, evidence, workspace, verifier need real schemas, not field lists.
+The rest is a decent M1/M2 tightening: RFC 8785 hashes, grant as the only mutating token, evidence as a CAS manifest, FLAGSHIP verifier ≠ builder, vLLM last in M2 with no extra authority.
+Spine it states (keep this):
+GitHub owns code and review; the ledger owns runtime truth; grants own authority; schemas own interoperability; evidence owns promotion; adapters remain replaceable.
+Done here as 0.1.3 — not left as advice.
+What
+Result
+Handoff $schema
+https://schemas.turbopro.dev/handoff.v1.schema.json (instance)
+Contracts
+packages/contracts/schemas — 10 Draft 2020-12 files
+Examples
+fingerprint + grant
+Validator
+python3 packages/contracts/src/validate.py → 3 OK
+M2 stays narrow: one repo, one worktree, two process adapters + one vLLM Swarm, protected PR only after a signed verifier PASS. Builder cannot submit its own verifier result.
+
+Corrected: **0.1.3 is now an implementation handoff, not a review artifact.** The architecture spine remains unchanged:
+
+> GitHub owns code and review; the ledger owns runtime truth; grants own authority; schemas own interoperability; evidence owns promotion; adapters remain replaceable.
+
+The top-level handoff now declares its own domain schema:
+
+```json
+"$schema": "https://schemas.turbopro.dev/handoff.v1.schema.json"
+```
+
+That correctly makes the handoff an **instance** of TurboPro’s domain schema; Draft 2020-12’s official URI belongs inside the ten contract-schema files themselves. [1][2]
+
+## 0.1.3 Deliverables
+
+| Area | Delivered state |
+|---|---|
+| Handoff | Complete on-disk `0.1.3` handoff; no truncation in `brandKit.surfaces.fg` |
+| Contract location | `packages/contracts/schemas/` |
+| Schema standard | Ten versioned JSON Schema Draft 2020-12 contracts |
+| Validation | `python3 packages/contracts/src/validate.py` returns `3 OK` |
+| Examples | Valid serving-fingerprint and capability-grant fixtures |
+| Promotion path | Protected PR only after a signed independent verifier `PASS` |
+| M2 execution | One pinned repository, one isolated worktree, two process adapters, one vLLM-backed Swarm adapter |
+
+## Contract set
+
+The ten schemas should be treated as the v1 compatibility boundary:
+
+```text
+packages/contracts/schemas/
+  handoff.v1.schema.json
+  task.v1.schema.json
+  attempt.v1.schema.json
+  capability-grant.v1.schema.json
+  build-envelope.v1.schema.json
+  evidence-package.v1.schema.json
+  serving-fingerprint.v1.schema.json
+  workspace-manifest.v1.schema.json
+  verifier-result.v1.schema.json
+  ledger-event.v1.schema.json
+```
+
+Each schema declares:
+
+```json
+"$schema": "https://json-schema.org/draft/2020-12/schema"
+```
+
+Draft 2020-12 provides the Core and Validation specification layers appropriate for these structural contracts. [1][2]
+
+## Security invariants
+
+- **Canonical persistence:** canonical record keys only; aliases remain SDK/UI documentation and are never accepted as alternate persisted fields.
+- **Stable signatures:** RFC 8785 JCS canonicalization precedes hashing or signing; it provides an invariant JSON representation with deterministic property sorting for repeatable cryptographic operations. [3]
+- **Mutation authority:** only an active, unexpired capability grant permits filesystem mutation, Git writes, PR creation, deployment calls, secret minting, artifact publication, or external writes.
+- **Evidence as CAS:** the Evidence Package is a signed content-addressed manifest of patches, receipts, logs, test outputs, environment metadata, and optional artifacts—not an opaque builder assertion.
+- **Verifier independence:** the builder identity cannot submit the verifier result; FLAGSHIP policy further enforces independent execution and credential domains.
+- **Fail closed:** ambiguous external effects, replay uncertainty, stale grants, or unverifiable evidence resolve to `BLOCKED`, not automatic retry.
+
+## M2 boundary
+
+M2 stays deliberately narrow:
+
+```text
+Source:       one GitHub repository pinned to immutable commits
+Isolation:    one worktree and one sandbox per attempt
+Builders:     two process adapters + one vLLM Swarm adapter
+Verification: independent signed verifier PASS
+Promotion:    protected pull request only after policy and verifier checks
+```
+
+The vLLM worker is ordinary Swarm capacity behind the standard adapter interface. Its configuration is recorded through `servingFingerprint`, but it receives no special authority, no merge power, and no verifier role.
+
+## GitHub gate
+
+Require the signed verifier check and policy check on the target protected branch. GitHub branch protection supports requiring pull-request reviews and successful required status checks before merge; required checks must pass on the relevant commit SHA. [4][5]
+
+This converts the M2 demo into a real system property: a builder may propose a patch, but only independently verified evidence can make it mergeable.
+
+Citations:
+[1] Draft 2020-12 https://json-schema.org/draft/2020-12
+[2] Specification https://json-schema.org/specification
+[3] RFC 8785: JSON Canonicalization Scheme (JCS) https://www.rfc-editor.org/info/rfc8785/
+[4] About protected branches https://docs.github.com/repositories/configuring-branches-and-merges-in-your-repository/defining-the-mergeability-of-pull-requests/about-protected-branches
+[5] Troubleshooting required status checks https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks
+[6] cyberphone/json-canonicalization https://github.com/cyberphone/json-canonicalization
+[7] RFC 8785: JSON Canonicalization Scheme (JCS) https://dl.acm.org/doi/10.17487/RFC8785
+[8] json-canonicalize https://www.npmjs.com/package/json-canonicalize
+[9] filip26/titanium-jcs: Deterministic JSON serialization and ... https://github.com/filip26/titanium-jcs
+[10] Verifiable Credentials JSON Schema Specification https://www.w3.org/TR/vc-json-schema/

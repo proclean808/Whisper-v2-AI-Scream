@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 112" role="img" aria-label="TurboFlow mark TF">
+  <defs>
+    <linearGradient id="tf-exec" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="45%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <!-- T -->
+  <path fill="#F4F4F5" d="M6 8h70l-9 18H30v78H6V8z"/>
+  <path fill="#F4F4F5" d="M6 8h70l-9 18H6z"/>
+  <!-- F stem + bars, cut by the chevron -->
+  <path fill="#F4F4F5" d="M28 40h22v64H6V58h22V40z"/>
+  <path fill="#F4F4F5" d="M28 40h52l-10 16H28z"/>
+  <path fill="#F4F4F5" d="M28 64h34l-8 14H28z"/>
+  <!-- execution chevron -->
+  <path fill="url(#tf-exec)" d="M72 10l62 46-62 46V78L108 56 72 36z"/>
+</svg>

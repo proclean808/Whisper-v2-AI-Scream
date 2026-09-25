@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1",
+  "grantId": "grant_01TEST",
+  "taskId": "task_01TEST",
+  "attemptId": "attempt_01TEST",
+  "issuedAt": "2026-09-13T00:00:00Z",
+  "expiresAt": "2026-09-13T00:30:00Z",
+  "subject": {
+    "adapterId": "claude-code",
+    "deploymentId": "runner-usw2-17",
+    "workloadIdentity": "spiffe://turbopro/runner/claude-code"
+  },
+  "workspaceManifestDigest": "sha256:abababababababababababababababababababababababababababababababab",
+  "capabilities": [
+    "repository.read",
+    "workspace.write",
+    "git.branch.create"
+  ],
+  "constraints": {
+    "repositoryIds": [
+      "github:acme/payments-api"
+    ],
+    "pathAllow": [
+      "packages/billing/**"
+    ],
+    "pathDeny": [
+      ".github/workflows/**",
+      "infra/prod/**"
+    ],
+    "environmentIds": [
+      "sandbox:attempt_01TEST"
+    ],
+    "egressPolicyId": "egress-none",
+    "maxExternalWrites": 1
+  },
+  "revocationEpoch": 7,
+  "signature": {
+    "algorithm": "Ed25519",
+    "keyId": "turbopro-grants-2026q3",
+    "value": "dGVzdA"
+  }
+}

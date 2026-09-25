@@ -1,0 +1,20 @@
+{
+  "exact_name": {
+    "AutoPilot Turbo MonoRepo": "no product hit",
+    "AutoPilot": ["PX4-Autopilot", "IBM Autopilot", "fjrdomingues/autopilot", "trading Autopilots"],
+    "Turbo": "Vercel Turborepo owns the word in JS",
+    "MonoRepo": "generic"
+  },
+  "category_closest": [
+    { "name": "Conductor", "url": "https://www.conductor.build", "slice": "git worktrees, Mac, Claude/Codex/Cursor" },
+    { "name": "Omnigent", "url": "https://github.com/search?q=omnigent", "slice": "meta-harness, cross-vendor review" },
+    { "name": "Symphony", "url": "https://openai.com/index/open-source-codex-orchestration-symphony/", "slice": "Linear → Codex daemon" },
+    { "name": "Warp Oz", "url": "https://www.warp.dev/blog/multi-harness-cloud-agent-orchestration", "slice": "cloud multi-harness pane" },
+    { "name": "Kiro Crew", "url": "https://www.infoworld.com/article/4204961/awss-kiro-crew-aims-to-turn-ai-coding-agents-into-autonomous-engineering-teams.html", "slice": "long-running AWS crews" },
+    { "name": "Atlassian agent loops", "url": "https://www.atlassian.com/blog/jira/governed-agent-loops", "slice": "Jira governance, private EA" },
+    { "name": "Tembo", "url": "https://rywalker.com/research/cloud-coding-agent-platforms", "slice": "BYOA orchestrator, cron/events" },
+    { "name": "Factory Droids", "slice": "own agent, enterprise" },
+    { "name": "Devin Desktop", "slice": "fleet pane, not a ledger" }
+  ],
+  "gap": "None unify worktree lease + Turbo/Nx graph + pinned skills + Sourcebot + SLSA agent authorship as one ledger."
+}

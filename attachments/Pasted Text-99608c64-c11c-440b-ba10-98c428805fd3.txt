@@ -1,0 +1,323 @@
+TurboPro MonoRepo — Brand Identity Kit
+
+Product definition
+
+Canonical product name: TurboPro MonoRepo
+Short product mark: TurboPro
+Repository identifier: turbopro-monorepo
+Primary descriptor: Governed AI Software Engineering Runtime
+
+App description: TurboPro MonoRepo is a governed, evidence-driven software engineering runtime for coordinating AI builders, deterministic tooling, isolated workspaces, independent verification, and protected GitHub promotion from one canonical repository. It separates execution capacity from authority: builders propose changes, signed capability grants authorize mutations, the ledger records runtime truth, contract schemas enforce interoperability, evidence packages prove outcomes, and an independent verifier determines whether work is eligible for promotion.
+
+Short description:
+A governed AI engineering runtime that turns autonomous code generation into independently verified, evidence-backed software delivery.
+
+Architecture proposition
+
+CODE        → GitHub
+STATE       → Ledger
+AUTHORITY   → Signed Grants
+CONTRACTS   → JSON Schema
+EXECUTION   → Replaceable Adapters
+PROOF       → Evidence Packages
+VERDICT     → Independent Verifier
+PROMOTION   → Protected Pull Request
+
+The product should visually communicate velocity under control, not generic “AI magic.”
+
+
+---
+
+Brand positioning
+
+Category: AI Software Engineering Infrastructure
+
+Positioning statement: TurboPro is the control and evidence layer between AI-generated software work and production-grade software delivery.
+
+Primary tagline:
+
+> Move Fast. Prove Everything.
+
+
+
+This is the strongest fit because it captures both halves of the architecture: Turbo = execution velocity; Pro = professional-grade governance and proof.
+
+Secondary lockups:
+
+TurboPro
+MOVE FAST. PROVE EVERYTHING.
+
+TurboPro MonoRepo
+GOVERNED AI SOFTWARE ENGINEERING
+
+TurboPro
+BUILD → VERIFY → PROVE → PROMOTE
+
+Avoid “autonomous coding platform” as the principal descriptor. That puts TurboPro into the same commodity category as coding agents. The differentiator is governed execution with independent evidence.
+
+
+---
+
+Logo system
+
+The primary symbol should be a TP monogram constructed from two interacting geometric forms.
+
+┌───────────────┐
+        │ TURBO         │
+        │      ╲        │
+        │       ╲       │
+        │        PRO    │
+        └───────────────┘
+
+Better production concept:
+
+╭────────────╮
+│ T  ▶▶  P   │
+╰────────────╯
+
+   TURBOPRO
+MOVE FAST. PROVE EVERYTHING.
+
+The ▶▶ motif represents controlled forward execution. It can collapse into the favicon/application mark:
+
+T▶P
+
+or the smallest icon:
+
+▶│
+
+The vertical bar represents the verification/promotion gate. Conceptually:
+
+EXECUTION       GATE       PROMOTION
+
+──────────▶▶▶    │    ▶──────────
+                 │
+              VERIFIED
+
+That gives the logo architectural meaning rather than producing another arbitrary AI glyph.
+
+Do not use: robot heads, brains, sparkles, circuit-board brains, infinity loops, chat bubbles, glowing orbs, or generic hexagonal AI logos.
+
+
+---
+
+Color system
+
+TurboPro should be predominantly near-black / graphite, with an electric execution accent and a distinct verification state.
+
+Token	Hex	Function
+
+surface.canvas	#09090B	Primary application background
+surface.panel	#111318	Cards / consoles
+surface.raised	#181B22	Elevated surfaces
+surface.border	#2A2F3A	Structural boundaries
+fg.primary	#F4F4F5	Primary typography
+fg.secondary	#A1A1AA	Secondary information
+fg.muted	#71717A	Metadata
+turbo.primary	#7C3AED	Core TurboPro brand
+turbo.active	#8B5CF6	Active execution
+execution	#00D4FF	Runtime / processing
+verified	#22C55E	Independent PASS
+blocked	#F59E0B	Governance intervention
+failed	#EF4444	Terminal failure
+evidence	#38BDF8	Evidence/CAS references
+
+
+Signature gradient
+
+Use sparingly:
+
+--turbopro-gradient:
+  linear-gradient(
+    100deg,
+    #7C3AED 0%,
+    #8B5CF6 38%,
+    #00D4FF 100%
+  );
+
+The gradient belongs on the logo accent, active execution traces, selected navigation, and flagship marketing surfaces. Never use it to encode PASS/FAIL. Those states remain semantically deterministic.
+
+
+---
+
+Typography
+
+Interface: Inter / system sans-serif
+Technical data: JetBrains Mono
+Marketing display: Inter Tight or equivalent geometric grotesk
+
+Hierarchy:
+
+--font-display: "Inter Tight", "Inter", sans-serif;
+--font-ui:      "Inter", system-ui, sans-serif;
+--font-code:    "JetBrains Mono", monospace;
+
+The product UI should resemble serious developer infrastructure—not a consumer chatbot.
+
+
+---
+
+Product language
+
+TurboPro's canonical verbs:
+
+BUILD
+GRANT
+EXECUTE
+VERIFY
+PROVE
+PROMOTE
+BLOCK
+REVOKE
+REPLAY
+INSPECT
+
+Canonical runtime state language:
+
+QUEUED
+GRANTED
+RUNNING
+EVIDENCE_READY
+VERIFYING
+PASS
+BLOCKED
+FAIL
+PROMOTABLE
+PROMOTED
+REVOKED
+
+Do not substitute conversational equivalents such as looks good, AI approved, probably safe, or finished. Runtime terminology should correspond directly to machine state.
+
+
+---
+
+UI identity
+
+The core application shell should read like an engineering mission-control surface:
+
+┌──────────────────────────────────────────────────────────────┐
+│ TURBOPRO                                      ● SYSTEM READY │
+├─────────────┬────────────────────────────────────────────────┤
+│             │                                                │
+│ REPOSITORY  │  ATTEMPT #TP-1842                              │
+│ TASKS       │                                                │
+│ ATTEMPTS    │  BUILD ──────▶ EVIDENCE ─────▶ VERIFY ──▶ PR  │
+│ WORKSPACES  │     ✓             ✓              ●             │
+│ GRANTS      │                                                │
+│ EVIDENCE    │  Builder        process.adapter.02             │
+│ VERIFIERS   │  Commit         84c81e7                        │
+│ LEDGER      │  Grant          CG-8D9A                        │
+│             │  Workspace      WS-A431                        │
+│ SETTINGS    │                                                │
+├─────────────┴────────────────────────────────────────────────┤
+│ LEDGER  23:28:17  verifier.started   attempt=TP-1842        │
+└──────────────────────────────────────────────────────────────┘
+
+Visual hierarchy should make authority, execution, evidence, and verification visibly different objects.
+
+
+---
+
+Repository brand-kit markup
+
+I would encode the identity directly into the MonoRepo rather than leave it in marketing documentation:
+
+{
+  "$schema": "https://schemas.turbopro.dev/brand-kit.v1.schema.json",
+  "brand": {
+    "canonicalName": "TurboPro MonoRepo",
+    "shortName": "TurboPro",
+    "repositoryName": "turbopro-monorepo",
+    "category": "Governed AI Software Engineering Runtime",
+    "tagline": "Move Fast. Prove Everything.",
+    "descriptor": "Build → Verify → Prove → Promote"
+  },
+  "logo": {
+    "wordmark": "TurboPro",
+    "monogram": "TP",
+    "compactMark": "T▶P",
+    "concept": "Controlled forward execution through an independent verification gate"
+  },
+  "colors": {
+    "surface": {
+      "canvas": "#09090B",
+      "panel": "#111318",
+      "raised": "#181B22",
+      "border": "#2A2F3A"
+    },
+    "foreground": {
+      "primary": "#F4F4F5",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "brand": {
+      "primary": "#7C3AED",
+      "active": "#8B5CF6",
+      "execution": "#00D4FF"
+    },
+    "semantic": {
+      "verified": "#22C55E",
+      "blocked": "#F59E0B",
+      "failed": "#EF4444",
+      "evidence": "#38BDF8"
+    }
+  },
+  "typography": {
+    "display": "Inter Tight",
+    "interface": "Inter",
+    "technical": "JetBrains Mono"
+  },
+  "voice": {
+    "attributes": [
+      "precise",
+      "technical",
+      "deterministic",
+      "evidence-driven",
+      "concise"
+    ]
+  },
+  "architectureSpine": [
+    "GitHub owns code and review",
+    "The ledger owns runtime truth",
+    "Grants own authority",
+    "Schemas own interoperability",
+    "Evidence owns promotion",
+    "Adapters remain replaceable"
+  ]
+}
+
+MonoRepo placement
+
+turbopro-monorepo/
+├── .github/
+├── apps/
+│   ├── console/
+│   └── docs/
+├── packages/
+│   ├── brand/
+│   │   ├── assets/
+│   │   │   ├── logo.svg
+│   │   │   ├── logo-dark.svg
+│   │   │   ├── mark.svg
+│   │   │   └── favicon.svg
+│   │   ├── tokens/
+│   │   │   ├── colors.json
+│   │   │   ├── typography.json
+│   │   │   └── states.json
+│   │   └── brand-kit.v1.json
+│   │
+│   └── contracts/
+│       └── schemas/
+│           ├── handoff.v1.schema.json
+│           ├── task.v1.schema.json
+│           ├── attempt.v1.schema.json
+│           ├── capability-grant.v1.schema.json
+│           ├── build-envelope.v1.schema.json
+│           ├── evidence-package.v1.schema.json
+│           ├── serving-fingerprint.v1.schema.json
+│           ├── workspace-manifest.v1.schema.json
+│           ├── verifier-result.v1.schema.json
+│           └── ledger-event.v1.schema.json
+└── README.md
+
+The resulting identity is TurboPro MonoRepo = high-velocity engineering constrained by cryptographic authority, independent verification, and machine-verifiable evidence. The brand and architecture therefore communicate the same system rather than operating as separate layers.

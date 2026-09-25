@@ -1,0 +1,27 @@
+{
+  "verbs": [
+    "BUILD",
+    "GRANT",
+    "EXECUTE",
+    "VERIFY",
+    "PROVE",
+    "PROMOTE",
+    "BLOCK",
+    "REVOKE",
+    "REPLAY",
+    "INSPECT"
+  ],
+  "runtimeStates": [
+    "QUEUED",
+    "GRANTED",
+    "RUNNING",
+    "EVIDENCE_READY",
+    "VERIFYING",
+    "PASS",
+    "BLOCKED",
+    "FAIL",
+    "PROMOTABLE",
+    "PROMOTED",
+    "REVOKED"
+  ]
+}

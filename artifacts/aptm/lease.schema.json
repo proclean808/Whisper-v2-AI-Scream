@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://proclean808.local/aptm/lease.schema.json",
+  "title": "APTM Lease",
+  "type": "object",
+  "required": ["id", "repo", "ref", "branch", "worktree", "paths", "executor", "skills", "actor", "expiresAt", "state"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "repo": { "type": "string", "const": "proclean808/factory" },
+    "ref": { "type": "string", "description": "base commit sha" },
+    "branch": { "type": "string", "pattern": "^lease/" },
+    "worktree": { "type": "string" },
+    "paths": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "executor": {
+      "type": "string",
+      "enum": ["cursor", "codex", "claude", "manus", "openclaw", "hermes", "copilot"]
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "version"],
+        "properties": {
+          "slug": { "type": "string" },
+          "version": { "type": "string", "not": { "const": "latest" } }
+        }
+      }
+    },
+    "mcp": { "type": "array", "items": { "type": "string" } },
+    "actor": {
+      "type": "object",
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": { "enum": ["human", "agent"] },
+        "id": { "type": "string" },
+        "model": { "type": "string" }
+      }
+    },
+    "expiresAt": { "type": "string", "format": "date-time" },
+    "state": { "enum": ["open", "pr", "merged", "expired", "aborted"] }
+  }
+}

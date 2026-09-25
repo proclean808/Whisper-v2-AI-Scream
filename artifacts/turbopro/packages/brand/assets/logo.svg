@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 220" role="img" aria-label="TurboFlow MonoRepo — Move Fast. Prove Everything.">
+  <defs>
+    <linearGradient id="tf-exec" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="45%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="tf-flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0,28) scale(1.15)">
+    <path fill="#F4F4F5" d="M6 8h70l-9 18H6z"/>
+    <path fill="#F4F4F5" d="M6 8v86h24V26h37L76 8H6z"/>
+    <path fill="#F4F4F5" d="M28 40h52l-10 16H28z"/>
+    <path fill="#F4F4F5" d="M28 64h34l-8 14H28z"/>
+    <path fill="url(#tf-exec)" d="M72 10l62 46-62 46V78L108 56 72 36z"/>
+  </g>
+  <text x="200" y="108" fill="#F4F4F5" font-family="Inter Tight, Inter, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="3">TURBO</text>
+  <text x="468" y="108" fill="url(#tf-flow)" font-family="Inter Tight, Inter, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="3">FLOW</text>
+  <line x1="200" y1="128" x2="430" y2="128" stroke="url(#tf-flow)" stroke-width="3"/>
+  <text x="448" y="136" fill="#A1A1AA" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" letter-spacing="10">MONOREPO</text>
+  <line x1="640" y1="128" x2="900" y2="128" stroke="url(#tf-flow)" stroke-width="3"/>
+  <text x="200" y="176" fill="#D4D4D8" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" letter-spacing="5">MOVE FAST. PROVE EVERYTHING.</text>
+</svg>

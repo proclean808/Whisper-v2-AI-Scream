@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.turbopro.dev/workspace-manifest.v1.schema.json",
+  "title": "TurboPro Workspace Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "workspaceId",
+    "repositories",
+    "allowedDependencyEdges",
+    "signature"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1"
+    },
+    "workspaceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repositories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "host",
+          "owner",
+          "name",
+          "commit",
+          "mountPath",
+          "accessClass",
+          "taskGraphAdapter"
+        ],
+        "properties": {
+          "host": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "mountPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accessClass": {
+            "enum": [
+              "read",
+              "write",
+              "none"
+            ]
+          },
+          "taskGraphAdapter": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "allowedDependencyEdges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fromMount",
+          "toMount"
+        ],
+        "properties": {
+          "fromMount": {
+            "type": "string"
+          },
+          "toMount": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "keyId",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "enum": [
+            "Ed25519"
+          ]
+        },
+        "keyId": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

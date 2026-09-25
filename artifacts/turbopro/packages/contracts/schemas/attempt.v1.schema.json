@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.turbopro.dev/attempt.v1.schema.json",
+  "title": "TurboPro Attempt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "attemptId",
+    "taskId",
+    "parentAttemptId",
+    "createdAt",
+    "state",
+    "builder",
+    "grantId"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1"
+    },
+    "attemptId": {
+      "type": "string"
+    },
+    "taskId": {
+      "type": "string"
+    },
+    "parentAttemptId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "state": {
+      "enum": [
+        "GRANTED",
+        "RUNNING",
+        "PROPOSED",
+        "VERIFIED",
+        "FAILED",
+        "BLOCKED",
+        "CANCELED"
+      ]
+    },
+    "builder": {
+      "type": "string"
+    },
+    "grantId": {
+      "type": "string"
+    },
+    "servingFingerprintDigest": {
+      "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+    },
+    "attemptDigest": {
+      "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+    }
+  }
+}

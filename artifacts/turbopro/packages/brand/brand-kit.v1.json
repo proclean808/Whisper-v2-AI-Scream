@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1",
+  "$schema": "https://schemas.turbopro.dev/brand-kit.v1.schema.json",
+  "brand": {
+    "canonicalName": "TurboFlow MonoRepo",
+    "shortName": "TurboFlow",
+    "formerName": "TurboPro MonoRepo",
+    "repositoryName": "turboflow-monorepo",
+    "category": "Governed AI Software Engineering Runtime",
+    "tagline": "Move Fast. Prove Everything.",
+    "descriptor": "Build \u2192 Verify \u2192 Prove \u2192 Promote",
+    "shortDescription": "A governed AI engineering runtime that turns autonomous code generation into independently verified, evidence-backed software delivery."
+  },
+  "logo": {
+    "wordmark": "TurboFlow",
+    "monogram": "TF",
+    "compactMark": "TF\u25b6",
+    "smallestIcon": "\u25b6\u2502",
+    "concept": "Controlled forward execution through an independent verification gate",
+    "lockupRaster": "assets/logo-lockup.png",
+    "markSvg": "assets/mark.svg",
+    "wordmarkSvg": "assets/logo.svg",
+    "faviconSvg": "assets/favicon.svg"
+  },
+  "colors": {
+    "surface": {
+      "canvas": "#09090B",
+      "panel": "#111318",
+      "raised": "#181B22",
+      "border": "#2A2F3A"
+    },
+    "foreground": {
+      "primary": "#F4F4F5",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "brand": {
+      "primary": "#7C3AED",
+      "active": "#8B5CF6",
+      "execution": "#00D4FF"
+    },
+    "semantic": {
+      "verified": "#22C55E",
+      "blocked": "#F59E0B",
+      "failed": "#EF4444",
+      "evidence": "#38BDF8"
+    },
+    "gradient": "linear-gradient(100deg, #7C3AED 0%, #8B5CF6 38%, #00D4FF 100%)"
+  },
+  "typography": {
+    "display": "Inter Tight",
+    "interface": "Inter",
+    "technical": "JetBrains Mono"
+  },
+  "voice": {
+    "attributes": [
+      "precise",
+      "technical",
+      "deterministic",
+      "evidence-driven",
+      "concise"
+    ]
+  },
+  "architectureSpine": [
+    "GitHub owns code and review",
+    "The ledger owns runtime truth",
+    "Grants own authority",
+    "Schemas own interoperability",
+    "Evidence owns promotion",
+    "Adapters remain replaceable"
+  ],
+  "verbs": [
+    "BUILD",
+    "GRANT",
+    "EXECUTE",
+    "VERIFY",
+    "PROVE",
+    "PROMOTE",
+    "BLOCK",
+    "REVOKE",
+    "REPLAY",
+    "INSPECT"
+  ],
+  "runtimeStates": [
+    "QUEUED",
+    "GRANTED",
+    "RUNNING",
+    "EVIDENCE_READY",
+    "VERIFYING",
+    "PASS",
+    "BLOCKED",
+    "FAIL",
+    "PROMOTABLE",
+    "PROMOTED",
+    "REVOKED"
+  ],
+  "forbiddenMarks": [
+    "robot heads",
+    "brains",
+    "sparkles",
+    "circuit-board brains",
+    "infinity loops",
+    "chat bubbles",
+    "glowing orbs",
+    "generic hexagonal AI logos"
+  ],
+  "nameCollisions": {
+    "exactProductExists": false,
+    "exactPublicNameCollisionFound": true,
+    "legalClearanceComplete": false,
+    "hits": [
+      {
+        "name": "TurboFlow",
+        "url": "https://turboflow.xyz/",
+        "category": "on-chain perps / prediction markets"
+      },
+      {
+        "name": "Turbo Flow v4.0",
+        "url": "https://www.turboflow.online/",
+        "category": "agentic development environment \u2014 closest category collision"
+      },
+      {
+        "name": "TurboFlow",
+        "url": "https://github.com/turbo-sim/turboflow",
+        "category": "axial turbine meanline modelling"
+      },
+      {
+        "name": "CrawfordTech TurboFlow",
+        "url": "https://crawfordtech.com/products/turboflow/",
+        "category": "printstream processing"
+      },
+      {
+        "name": "TurboFlow Rails",
+        "url": "https://github.com/Nickiam7/TurboFlow",
+        "category": "Hotwire page transitions"
+      }
+    ],
+    "disambiguator": "Always ship the full name TurboFlow MonoRepo. Never TurboFlow alone in public."
+  }
+}

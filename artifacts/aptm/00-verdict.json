@@ -1,0 +1,14 @@
+{
+  "name": {
+    "internal": "AutoPilot Turbo MonoRepo",
+    "code": "APTM",
+    "public": null,
+    "public_note": "Do not ship as AutoPilot or Turbo. Category collision, not exact-name collision."
+  },
+  "date": "2026-09-13",
+  "verdict": "The idea is real. The full product is not. Current tools each cover one slice. The defensible product is the cross-vendor control and evidence layer that makes those slices operate as one governed factory.",
+  "wedge": "Lease a worktree, pin skills, run Turbo only on the leased graph, record human-vs-agent authorship, attest before merge.",
+  "owner": "proclean808",
+  "create_repo": "proclean808/factory",
+  "not_this_sandbox": true
+}

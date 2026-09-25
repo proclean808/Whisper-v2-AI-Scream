@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.turbopro.dev/serving-fingerprint.v1.schema.json",
+  "title": "TurboPro Serving Fingerprint v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "engine",
+    "engineVersion",
+    "modelId",
+    "revisionOrWeightDigest",
+    "tokenizerId",
+    "tokenizerRevision",
+    "quantization",
+    "dtype",
+    "tensorParallelSize",
+    "pipelineParallelSize",
+    "maxModelLen",
+    "sampling",
+    "toolCallParser",
+    "structuredOutputBackend",
+    "baseUrlHostDigest"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1"
+    },
+    "engine": {
+      "enum": [
+        "vllm",
+        "vendor-api",
+        "llama.cpp",
+        "ollama",
+        "sglang",
+        "trt-llm",
+        "unknown"
+      ]
+    },
+    "engineVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revisionOrWeightDigest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tokenizerId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tokenizerRevision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quantization": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dtype": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tensorParallelSize": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pipelineParallelSize": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "maxModelLen": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "temperature",
+        "top_p",
+        "top_k",
+        "seed",
+        "max_tokens"
+      ],
+      "properties": {
+        "temperature": {
+          "type": "number",
+          "minimum": 0
+        },
+        "top_p": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "top_k": {
+          "type": "integer",
+          "minimum": -1
+        },
+        "seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "max_tokens": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "toolCallParser": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "structuredOutputBackend": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "baseUrlHostDigest": {
+      "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+    }
+  }
+}

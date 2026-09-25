@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.turbopro.dev/defs/digest.v1.schema.json",
+  "title": "sha256 digest",
+  "type": "string",
+  "pattern": "^sha256:[a-f0-9]{64}$"
+}

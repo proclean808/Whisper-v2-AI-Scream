@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1",
+  "engine": "vllm",
+  "engineVersion": "0.10.0",
+  "modelId": "Qwen/Qwen2.5-3B-Instruct",
+  "revisionOrWeightDigest": "sha256:abababababababababababababababababababababababababababababababab",
+  "tokenizerId": "Qwen/Qwen2.5-3B-Instruct",
+  "tokenizerRevision": "main",
+  "quantization": "none",
+  "dtype": "auto",
+  "tensorParallelSize": 1,
+  "pipelineParallelSize": 1,
+  "maxModelLen": 8192,
+  "sampling": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": -1,
+    "seed": 0,
+    "max_tokens": 2048
+  },
+  "toolCallParser": "hermes",
+  "structuredOutputBackend": "xgrammar",
+  "baseUrlHostDigest": "sha256:abababababababababababababababababababababababababababababababab"
+}

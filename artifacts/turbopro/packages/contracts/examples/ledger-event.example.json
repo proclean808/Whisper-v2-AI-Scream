@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1",
+  "eventId": "evt_01TEST",
+  "eventType": "grant.issued",
+  "occurredAt": "2026-09-13T00:00:01Z",
+  "recordedAt": "2026-09-13T00:00:01Z",
+  "taskId": "task_01TEST",
+  "attemptId": "attempt_01TEST",
+  "grantId": "grant_01TEST",
+  "actor": {
+    "kind": "dispatcher"
+  },
+  "idempotencyKey": "github:delivery:1",
+  "payloadDigest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+  "prevEventDigest": null,
+  "eventDigest": "sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+}

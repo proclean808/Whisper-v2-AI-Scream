@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.turbopro.dev/task.v1.schema.json",
+  "title": "TurboPro Task v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "createdAt",
+    "requestedBy",
+    "objective",
+    "spendClass",
+    "state"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1"
+    },
+    "taskId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "requestedBy": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spendClass": {
+      "enum": [
+        "SWARM",
+        "STANDARD",
+        "FLAGSHIP"
+      ]
+    },
+    "state": {
+      "enum": [
+        "REGISTERED",
+        "ACQUIRED",
+        "QUALIFIED",
+        "GRANTED",
+        "RUNNING",
+        "PROPOSED",
+        "VERIFIED",
+        "MERGEABLE",
+        "MERGED",
+        "RELEASED",
+        "BLOCKED",
+        "REJECTED",
+        "STALE",
+        "CONFLICTED",
+        "FAILED",
+        "REVOKED",
+        "CANCELED"
+      ]
+    },
+    "idempotencyKey": {
+      "type": "string"
+    },
+    "publicExposure": {
+      "type": "boolean"
+    },
+    "riskSignals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

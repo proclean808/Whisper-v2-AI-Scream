@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.turbopro.dev/ledger-event.v1.schema.json",
+  "title": "TurboPro Ledger Event v1",
+  "description": "Append-only runtime truth. Never mutate; never retry-create. Duplicate delivery uses the same eventId.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "eventId",
+    "eventType",
+    "occurredAt",
+    "recordedAt",
+    "taskId",
+    "idempotencyKey",
+    "payloadDigest",
+    "prevEventDigest",
+    "eventDigest"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1"
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "eventType": {
+      "enum": [
+        "task.registered",
+        "attempt.started",
+        "grant.issued",
+        "grant.revoked",
+        "grant.denied",
+        "file.write",
+        "file.write.denied",
+        "git.ref.created",
+        "evidence.attached",
+        "verifier.signed",
+        "pr.opened",
+        "attempt.blocked",
+        "attempt.failed",
+        "attempt.canceled"
+      ]
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "taskId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attemptId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "grantId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "dispatcher",
+            "builder",
+            "verifier",
+            "github-app",
+            "human",
+            "policy"
+          ]
+        },
+        "adapterId": {
+          "type": "string"
+        },
+        "deploymentId": {
+          "type": "string"
+        }
+      }
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payloadDigest": {
+      "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+    },
+    "prevEventDigest": {
+      "oneOf": [
+        {
+          "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "eventDigest": {
+      "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+    }
+  }
+}

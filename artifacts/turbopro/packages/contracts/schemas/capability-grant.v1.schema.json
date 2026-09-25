@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.turbopro.dev/capability-grant.v1.schema.json",
+  "title": "TurboPro Capability Grant v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "grantId",
+    "taskId",
+    "attemptId",
+    "issuedAt",
+    "expiresAt",
+    "subject",
+    "workspaceManifestDigest",
+    "capabilities",
+    "constraints",
+    "revocationEpoch",
+    "signature"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1"
+    },
+    "grantId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taskId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attemptId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issuedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapterId",
+        "deploymentId",
+        "workloadIdentity"
+      ],
+      "properties": {
+        "adapterId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deploymentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workloadIdentity": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "workspaceManifestDigest": {
+      "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repositoryIds",
+        "pathAllow",
+        "pathDeny",
+        "environmentIds",
+        "egressPolicyId",
+        "maxExternalWrites"
+      ],
+      "properties": {
+        "repositoryIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "pathAllow": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "pathDeny": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "environmentIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "egressPolicyId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maxExternalWrites": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "revocationEpoch": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "keyId",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "enum": [
+            "Ed25519"
+          ]
+        },
+        "keyId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

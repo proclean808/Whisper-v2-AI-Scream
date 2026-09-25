@@ -1,0 +1,45 @@
+# Copy to proclean808/factory/.aptm/policy.yml
+version: 1
+sparse_default:
+  - "apps/${APP}/**"
+  - "packages/**"
+deny_paths:
+  - "**/.env"
+  - "**/.env.*"
+  - "**/secrets/**"
+  - "**/*credential*"
+  - "**/*secret*"
+skills:
+  require_pin: true
+  allow_registries:
+    - clawhub.ai
+mcp:
+  allow:
+    - github
+    - sourcebot
+    - turbo-query
+  deny:
+    - filesystem-unrestricted
+    - prod-db
+executors:
+  cursor:
+    host: local-or-cloud-vm
+  codex:
+    host: local-or-cloud
+  claude:
+    host: local
+  manus:
+    host: hosted
+    io: github-only
+    notes: "No disk share with Grok. PR is the handoff."
+  openclaw:
+    host: local
+  hermes:
+    host: local-desktop
+lease:
+  ttl_hours: 4
+  exclusive_paths: true
+  no_force_push_main: true
+  require_trailers:
+    - Aptm-Lease
+    - Aptm-Executor

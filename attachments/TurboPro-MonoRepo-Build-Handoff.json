@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "artifact": {
+    "name": "TurboPro MonoRepo",
+    "kind": "build-handoff",
+    "version": "0.1.0",
+    "researchCut": "2026-09-13",
+    "status": "GO_FOR_VERTICAL_SLICE"
+  },
+  "productDefinition": {
+    "category": "federated agentic software factory",
+    "preciseCategory": "vendor-neutral multi-builder software-production control plane",
+    "oneSentence": "A GitHub-centered, Turborepo-accelerated control plane that dispatches interchangeable builders into isolated workspaces, scopes their authority, normalizes their outputs, verifies their evidence, and promotes only qualified changes.",
+    "standalone": true,
+    "not": [
+      "a coding model",
+      "a chat wrapper",
+      "one indiscriminate physical mega-repository",
+      "permission-by-connectivity",
+      "a replacement for GitHub, Turborepo, code intelligence, CI, or sandbox providers"
+    ]
+  },
+  "decisions": {
+    "repositoryModel": "federated-synthetic-monorepo",
+    "sourceOfTruth": "github",
+    "runtimeAuthority": "capability-grant-service",
+    "runtimeState": "durable-workflow-ledger",
+    "taskGraph": "turborepo-with-generic-executor-interface",
+    "protocols": {
+      "agentTasksAndArtifacts": "A2A",
+      "toolsAndContext": "MCP",
+      "proceduralPackages": "Agent Skills"
+    },
+    "codeIntelligence": {
+      "default": "Sourcebot",
+      "optional": "Sourcegraph"
+    },
+    "skillAcquisition": ["ClawHub", "Git repositories"],
+    "skillTrust": "quarantine-and-qualify"
+  },
+  "lifecycle": {
+    "happyPath": [
+      "REGISTERED",
+      "ACQUIRED",
+      "QUALIFIED",
+      "GRANTED",
+      "RUNNING",
+      "PROPOSED",
+      "VERIFIED",
+      "MERGEABLE",
+      "MERGED",
+      "RELEASED"
+    ],
+    "exceptionStates": ["BLOCKED", "REJECTED", "STALE", "CONFLICTED", "FAILED", "REVOKED", "CANCELED"],
+    "unknownPolicy": "fail-closed-no-blind-retry"
+  },
+  "repoTopology": {
+    "apps": ["console", "api"],
+    "services": ["dispatcher", "webhook-ingest", "evidence-verifier"],
+    "packages": [
+      "contracts",
+      "adapter-sdk",
+      "adapters/codex",
+      "adapters/claude-code",
+      "adapters/grok-build",
+      "adapters/hermes",
+      "adapters/openhands",
+      "adapters/github",
+      "git-ops",
+      "workspace",
+      "policy",
+      "evidence",
+      "catalog",
+      "code-intel",
+      "task-graph",
+      "router",
+      "evals"
+    ],
+    "infra": ["sandbox", "github-app", "oidc", "runners", "storage"],
+    "docs": ["adr", "threat-model", "operator-runbooks"]
+  },
+  "workspaceManifest": {
+    "filename": "workspace.manifest.yaml",
+    "requiredFields": [
+      "schemaVersion",
+      "workspaceId",
+      "repositories[].host",
+      "repositories[].owner",
+      "repositories[].name",
+      "repositories[].commit",
+      "repositories[].mountPath",
+      "repositories[].accessClass",
+      "repositories[].taskGraphAdapter",
+      "allowedDependencyEdges[]",
+      "signature"
+    ],
+    "forbidden": ["floating-branch-after-plan", "plaintext-secrets", "implicit-cross-repo-read"]
+  },
+  "buildEnvelope": {
+    "requiredFieldGroups": {
+      "identity": ["schemaVersion", "taskId", "attemptId", "traceId", "requestedBy", "createdAt"],
+      "source": ["repositories", "baseCommit", "workspaceManifestDigest", "dependencyGraphDigest"],
+      "scope": ["pathAllow", "pathDeny", "objectives", "acceptanceTests", "forbiddenChanges", "publicExposure", "riskSignals"],
+      "authority": ["grantId", "capabilities", "environments", "secretRefs", "egressPolicy", "expiresAt"],
+      "builder": ["adapterId", "adapterVersion", "provider", "model", "harnessVersion", "declaredCapabilities"],
+      "execution": ["spendClass", "routingDecisionId", "imageDigest", "cpu", "memory", "timeout", "tokenBudget", "costBudget", "retryPolicy"],
+      "context": ["instructionDigests", "sourceIndexSnapshot", "stateCapsuleDigest"],
+      "output": ["branchNamespace", "patchFormat", "artifactFormats", "requiredEvidence", "pullRequestPolicy"]
+    }
+  },
+  "evidencePackage": {
+    "required": [
+      "manifest",
+      "eventStream",
+      "toolReceipts",
+      "commandReceipts",
+      "exitCodes",
+      "changedFileManifest",
+      "patch",
+      "testResults",
+      "artifactDigests",
+      "environmentDigest",
+      "instructionDigests",
+      "redactionReport",
+      "costAndLatency",
+      "verifierResult"
+    ],
+    "conditional": ["screenshots", "browserTrace", "sbom", "provenanceAttestation", "deploymentReceipt"],
+    "contentAddressed": true
+  },
+  "adapterCapabilities": [
+    "inspect",
+    "plan",
+    "mutate",
+    "test",
+    "browser",
+    "deploy",
+    "stream",
+    "interrupt",
+    "resume",
+    "subagents",
+    "artifacts",
+    "pullRequest",
+    "sandbox"
+  ],
+  "initialAdapters": [
+    {"id": "codex", "phase": 1, "mode": ["process", "cloud-pr"], "priority": "P0"},
+    {"id": "claude-code", "phase": 1, "mode": ["process"], "priority": "P0"},
+    {"id": "grok-build", "phase": 1, "mode": ["process", "headless-ci"], "priority": "P0"},
+    {"id": "gemini-cli", "phase": 1, "mode": ["process", "headless-ci"], "priority": "P0"},
+    {"id": "perplexity", "phase": 1, "mode": ["agent-api", "research-evidence", "provider-router"], "priority": "P0"},
+    {"id": "kimi-code", "phase": 2, "mode": ["process", "acp"], "priority": "P0"},
+    {"id": "deepseek", "phase": 2, "mode": ["responses-api", "anthropic-api", "qualified-harness"], "priority": "P0"},
+    {"id": "zai-glm", "phase": 2, "mode": ["pi-coding-agent", "qualified-harness"], "priority": "P0"},
+    {"id": "qwen-code", "phase": 2, "mode": ["process", "headless-ci", "sdk"], "priority": "P0"},
+    {"id": "minimax", "phase": 2, "mode": ["qualified-harness", "openhands"], "priority": "P0"},
+    {"id": "hermes", "phase": 2, "mode": ["gateway", "process"], "priority": "P1"},
+    {"id": "openhands", "phase": 2, "mode": ["agent-server"], "priority": "P1"},
+    {"id": "github-copilot", "phase": 3, "mode": ["issue-pr"], "priority": "P2"},
+    {"id": "jules", "phase": 3, "mode": ["session-api"], "priority": "P2"},
+    {"id": "manus", "phase": 3, "mode": ["export-import-capsule"], "priority": "P2"}
+  ],
+  "sourcePools": {
+    "domestic": {
+      "displayName": "Domestic",
+      "members": ["codex", "claude-code", "grok-build", "gemini-cli", "perplexity"],
+      "note": "Perplexity defaults to research, evidence, and provider routing; mutation requires a separate qualified coding harness grant."
+    },
+    "chinaOpen": {
+      "displayName": "China / open",
+      "members": ["kimi-code", "deepseek", "zai-glm", "qwen-code", "minimax"],
+      "note": "Provider origin, endpoint jurisdiction, harness license, model license, and weight availability are recorded separately."
+    },
+    "routingFields": ["capability", "verified-performance", "cost", "latency", "data-residency", "egress-policy", "model-license"]
+  },
+  "spendClasses": {
+    "SWARM": {
+      "pattern": "multiple-inexpensive-or-self-hosted-workers",
+      "verification": "deterministic-aggregation-plus-cheap-or-sampled-review",
+      "typicalWork": ["indexing", "discovery", "boilerplate", "documentation", "test-generation", "lint-fixes", "classification", "small-refactors", "low-risk-backlog"]
+    },
+    "STANDARD": {
+      "pattern": "one-best-fit-worker-plus-independent-reviewer",
+      "verification": "independent-evidence-verifier",
+      "typicalWork": ["bounded-features", "ordinary-bug-fixes", "internal-tools", "normal-pull-requests"]
+    },
+    "FLAGSHIP": {
+      "pattern": "top-eligible-builder-plus-top-independent-verifier",
+      "verification": "flagship-independent-verification-and-full-evidence",
+      "typicalWork": ["public-output", "customer-facing-output", "security", "authentication", "payments", "releases", "migrations", "high-blast-radius", "executive-demos", "scrutinized-work"]
+    },
+    "escalationTriggers": [
+      "public-exposure",
+      "regulated-or-sensitive-data",
+      "authentication-payment-or-security-code",
+      "destructive-migration",
+      "broad-dependency-impact",
+      "low-test-coverage",
+      "uncertain-evidence",
+      "repeated-failure",
+      "cross-repository-mutation",
+      "human-important-flag"
+    ],
+    "downgradeAuthority": "policy-or-human-only"
+  },
+  "routingTelemetry": [
+    "cost-per-verified-change-by-spend-class",
+    "swarm-containment-rate",
+    "flagship-spend-ratio",
+    "escalation-rate-by-trigger",
+    "escalation-precision",
+    "verification-failure-rate-by-provider-model-and-harness",
+    "latency-to-verified-pull-request",
+    "quality-floor-breaches"
+  ],
+  "mvp": {
+    "demo": "A low-risk maintenance issue routes to inexpensive Swarm capacity from either source pool; a public or security-sensitive issue routes to the Flagship class with a top builder and independent top verifier. Both use the same evidence contract and protected pull-request path.",
+    "workstreams": ["control", "git", "adapters", "spend-router", "escalation-policy", "evals", "task-graph", "context", "policy", "evidence", "console"],
+    "productionBlockers": [
+      "short-lived-credentials",
+      "protected-branch-and-merge-policy",
+      "independent-evidence-verification",
+      "idempotent-external-actions",
+      "durable-state-recovery",
+      "sandbox-isolation",
+      "prompt-injection-fixtures",
+      "secret-exfiltration-fixtures"
+    ]
+  },
+  "milestones": [
+    {"days": "1-10", "outcome": "contracts, threat model, repo skeleton, GitHub App, ledger"},
+    {"days": "11-30", "outcome": "three-builder protected-PR vertical slice"},
+    {"days": "31-55", "outcome": "sandbox, OIDC, attestations, grants, ride-along, Hermes/OpenHands"},
+    {"days": "56-75", "outcome": "federated workspaces, state capsules, A2A, skill promotion, routing"},
+    {"days": "76-90", "outcome": "cloud/export adapters, merge queue, releases, pilot telemetry"}
+  ],
+  "acceptanceGates": [
+    "every mutating tool call references an active capability grant",
+    "concurrent workers cannot cross workspace, secret, process, or cache boundaries",
+    "an independent verifier can rehydrate immutable source and reproduce required checks",
+    "duplicate events cannot create duplicate branches, PRs, deployments, or external writes",
+    "issue-to-release trace is unbroken",
+    "generated, executed, verified, merged, and deployed remain distinct statuses",
+    "a builder can be removed without changing shared task, policy, or evidence contracts",
+    "service restart does not lose task state and ambiguous effects become BLOCKED",
+    "authority and supply-chain red-team fixtures pass"
+  ],
+  "marketVerdict": {
+    "exactProductExists": false,
+    "exactPublicNameCollisionFound": false,
+    "legalClearanceComplete": false,
+    "closestAnalogues": ["Conductor", "GitHub agent surfaces", "Factory", "OpenHands", "Vibe Kanban"],
+    "coreWhitespace": [
+      "cross-vendor normalization",
+      "deterministic least-privilege authority",
+      "repository-plus-state portability",
+      "evidence convergence and independent verification",
+      "multi-builder patch comparison and governed promotion"
+    ]
+  }
+}

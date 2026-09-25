@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.turbopro.dev/brand-kit.v1.schema.json",
+  "title": "TurboPro Brand Kit v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schemaVersion",
+    "brand",
+    "logo",
+    "colors",
+    "typography",
+    "voice",
+    "architectureSpine",
+    "verbs",
+    "runtimeStates"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1"
+    },
+    "brand": {
+      "type": "object"
+    },
+    "logo": {
+      "type": "object"
+    },
+    "colors": {
+      "type": "object"
+    },
+    "typography": {
+      "type": "object"
+    },
+    "voice": {
+      "type": "object"
+    },
+    "architectureSpine": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verbs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "runtimeStates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "forbiddenMarks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    }
+  }
+}

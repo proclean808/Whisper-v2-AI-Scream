@@ -1,0 +1,65 @@
+{
+  "schema": "aptm.evidence.v1",
+  "generatedAt": "2026-09-13T05:32:48Z",
+  "host": "hds-g6ur2onnmfde",
+  "runtime": {
+    "ok": true,
+    "discoveredAt": "2026-09-13T05:32:48Z",
+    "codexPrimaryRuntimeRoot": null,
+    "codexPrimaryRuntimePython": "/usr/local/bin/python3",
+    "workspace": "/workspace",
+    "sandbox": "grok-app-builder",
+    "tools": {
+      "python3": {
+        "path": "/usr/local/bin/python3",
+        "version": "Python 3.10.21"
+      },
+      "git": {
+        "path": "/usr/bin/git",
+        "version": "git version 2.39.5"
+      },
+      "node": {
+        "path": "/usr/bin/node",
+        "version": "v22.23.2"
+      },
+      "pnpm": {
+        "path": null,
+        "version": null
+      },
+      "gh": {
+        "path": "/usr/local/bin/gh",
+        "version": "gh version 2.100.0 (2026-09-03)"
+      },
+      "jq": {
+        "path": "/usr/bin/jq",
+        "version": "jq-1.6"
+      },
+      "bash": {
+        "path": "/usr/bin/bash",
+        "version": "GNU bash, version 5.2.15(1)-release (x86_64-pc-linux-gnu)"
+      },
+      "turbo": {
+        "path": null,
+        "version": null
+      }
+    },
+    "notes": [
+      "CODEX_PRIMARY_RUNTIME_ROOT unset \u2014 not a Codex runtime; using PATH + WORKSPACE_DIR",
+      "CODEX_PRIMARY_RUNTIME_PYTHON unset \u2014 using /usr/local/bin/python3",
+      "No CODEX_PRIMARY_RUNTIME_ROOT directory to search for mark_artifact"
+    ]
+  },
+  "events": [
+    {
+      "id": "evt_runtime_probe",
+      "ts": "2026-09-13T05:32:48Z",
+      "leaseId": "none",
+      "type": "runtime.probe",
+      "actor": {
+        "kind": "agent",
+        "id": "aptm-locator",
+        "executor": "codex"
+      }
+    }
+  ]
+}

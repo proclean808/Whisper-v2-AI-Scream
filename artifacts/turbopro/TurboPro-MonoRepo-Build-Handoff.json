@@ -1,0 +1,1068 @@
+{
+  "$schema": "https://schemas.turbopro.dev/handoff.v1.schema.json",
+  "artifact": {
+    "name": "TurboFlow MonoRepo",
+    "kind": "build-handoff",
+    "version": "0.2.0",
+    "researchCut": "2026-09-13",
+    "status": "GO_FOR_VERTICAL_SLICE",
+    "integrationCut": "2026-09-13T23:13:00-07:00",
+    "note": "0.2.0 product rename TurboPro \u2192 TurboFlow MonoRepo. Architecture unchanged. Schema $id host remains schemas.turbopro.dev until a domain cut. Name collisions exist; always use the full product name."
+  },
+  "productDefinition": {
+    "category": "federated agentic software factory",
+    "preciseCategory": "vendor-neutral multi-builder software-production control plane",
+    "oneSentence": "A GitHub-centered, Turborepo-accelerated control plane that dispatches interchangeable builders into isolated workspaces, scopes their authority, normalizes their outputs, verifies their evidence, and promotes only qualified changes.",
+    "standalone": true,
+    "not": [
+      "a coding model",
+      "a chat wrapper",
+      "one indiscriminate physical mega-repository",
+      "permission-by-connectivity",
+      "a replacement for GitHub, Turborepo, code intelligence, CI, or sandbox providers"
+    ]
+  },
+  "decisions": {
+    "repositoryModel": "federated-synthetic-monorepo",
+    "sourceOfTruth": "github",
+    "runtimeAuthority": "capability-grant-service",
+    "runtimeState": "durable-workflow-ledger",
+    "taskGraph": "turborepo-with-generic-executor-interface",
+    "protocols": {
+      "agentTasksAndArtifacts": "A2A",
+      "toolsAndContext": "MCP",
+      "proceduralPackages": "Agent Skills"
+    },
+    "codeIntelligence": {
+      "default": "Sourcebot",
+      "optional": "Sourcegraph"
+    },
+    "skillAcquisition": [
+      "ClawHub",
+      "Git repositories"
+    ],
+    "skillTrust": "quarantine-and-qualify",
+    "inferenceRuntime": "vllm-or-vendor-openai-compatible",
+    "attentionLayer": "jarvis-style-optional-after-vertical-slice",
+    "modelIdentity": "four-field-naming-standard"
+  },
+  "lifecycle": {
+    "happyPath": [
+      "REGISTERED",
+      "ACQUIRED",
+      "QUALIFIED",
+      "GRANTED",
+      "RUNNING",
+      "PROPOSED",
+      "VERIFIED",
+      "MERGEABLE",
+      "MERGED",
+      "RELEASED"
+    ],
+    "exceptionStates": [
+      "BLOCKED",
+      "REJECTED",
+      "STALE",
+      "CONFLICTED",
+      "FAILED",
+      "REVOKED",
+      "CANCELED"
+    ],
+    "unknownPolicy": "fail-closed-no-blind-retry"
+  },
+  "repoTopology": {
+    "apps": [
+      "console",
+      "api"
+    ],
+    "services": [
+      "dispatcher",
+      "webhook-ingest",
+      "evidence-verifier"
+    ],
+    "packages": [
+      "contracts",
+      "adapter-sdk",
+      "adapters/codex",
+      "adapters/claude-code",
+      "adapters/grok-build",
+      "adapters/hermes",
+      "adapters/openhands",
+      "adapters/github",
+      "git-ops",
+      "workspace",
+      "policy",
+      "evidence",
+      "catalog",
+      "code-intel",
+      "task-graph",
+      "router",
+      "evals",
+      "attention"
+    ],
+    "infra": [
+      "sandbox",
+      "github-app",
+      "oidc",
+      "runners",
+      "storage",
+      "vllm"
+    ],
+    "docs": [
+      "adr",
+      "threat-model",
+      "operator-runbooks"
+    ]
+  },
+  "workspaceManifest": {
+    "filename": "workspace.manifest.yaml",
+    "requiredFields": [
+      "schemaVersion",
+      "workspaceId",
+      "repositories[].host",
+      "repositories[].owner",
+      "repositories[].name",
+      "repositories[].commit",
+      "repositories[].mountPath",
+      "repositories[].accessClass",
+      "repositories[].taskGraphAdapter",
+      "allowedDependencyEdges[]",
+      "signature"
+    ],
+    "forbidden": [
+      "floating-branch-after-plan",
+      "plaintext-secrets",
+      "implicit-cross-repo-read"
+    ]
+  },
+  "buildEnvelope": {
+    "requiredFieldGroups": {
+      "identity": [
+        "schemaVersion",
+        "taskId",
+        "attemptId",
+        "traceId",
+        "requestedBy",
+        "createdAt"
+      ],
+      "source": [
+        "repositories",
+        "baseCommit",
+        "workspaceManifestDigest",
+        "dependencyGraphDigest"
+      ],
+      "scope": [
+        "pathAllow",
+        "pathDeny",
+        "objectives",
+        "acceptanceTests",
+        "forbiddenChanges",
+        "publicExposure",
+        "riskSignals"
+      ],
+      "authority": [
+        "grantId",
+        "capabilities",
+        "environments",
+        "secretRefs",
+        "egressPolicy",
+        "expiresAt"
+      ],
+      "builder": [
+        "adapterId",
+        "adapterVersion",
+        "provider",
+        "model",
+        "harnessVersion",
+        "declaredCapabilities",
+        "providerOrigin",
+        "endpointJurisdiction",
+        "modelLicense",
+        "weightAvailability",
+        "servingFingerprintDigest"
+      ],
+      "execution": [
+        "spendClass",
+        "routingDecisionId",
+        "imageDigest",
+        "cpu",
+        "memory",
+        "timeout",
+        "tokenBudget",
+        "costBudget",
+        "retryPolicy"
+      ],
+      "context": [
+        "instructionDigests",
+        "sourceIndexSnapshot",
+        "stateCapsuleDigest"
+      ],
+      "output": [
+        "branchNamespace",
+        "patchFormat",
+        "artifactFormats",
+        "requiredEvidence",
+        "pullRequestPolicy"
+      ]
+    }
+  },
+  "evidencePackage": {
+    "required": [
+      "manifest",
+      "eventStream",
+      "toolReceipts",
+      "commandReceipts",
+      "exitCodes",
+      "changedFileManifest",
+      "patch",
+      "testResults",
+      "artifactDigests",
+      "environmentDigest",
+      "instructionDigests",
+      "redactionReport",
+      "costAndLatency",
+      "verifierResult",
+      "servingFingerprint",
+      "fourFieldModelIdentity"
+    ],
+    "conditional": [
+      "screenshots",
+      "browserTrace",
+      "sbom",
+      "provenanceAttestation",
+      "deploymentReceipt"
+    ],
+    "contentAddressed": true
+  },
+  "adapterCapabilities": [
+    "inspect",
+    "plan",
+    "mutate",
+    "test",
+    "browser",
+    "deploy",
+    "stream",
+    "interrupt",
+    "resume",
+    "subagents",
+    "artifacts",
+    "pullRequest",
+    "sandbox"
+  ],
+  "initialAdapters": [
+    {
+      "id": "codex",
+      "phase": 1,
+      "mode": [
+        "process",
+        "cloud-pr"
+      ],
+      "priority": "P0",
+      "priorityRank": 10
+    },
+    {
+      "id": "claude-code",
+      "phase": 1,
+      "mode": [
+        "process"
+      ],
+      "priority": "P0",
+      "priorityRank": 10
+    },
+    {
+      "id": "grok-build",
+      "phase": 1,
+      "mode": [
+        "process",
+        "headless-ci"
+      ],
+      "priority": "P0",
+      "priorityRank": 10
+    },
+    {
+      "id": "gemini-cli",
+      "phase": 1,
+      "mode": [
+        "process",
+        "headless-ci"
+      ],
+      "priority": "P0",
+      "priorityRank": 20
+    },
+    {
+      "id": "perplexity",
+      "phase": 1,
+      "mode": [
+        "agent-api",
+        "research-evidence",
+        "provider-router"
+      ],
+      "priority": "P0",
+      "priorityRank": 25
+    },
+    {
+      "id": "kimi-code",
+      "phase": 2,
+      "mode": [
+        "process",
+        "acp"
+      ],
+      "priority": "P0",
+      "priorityRank": 30
+    },
+    {
+      "id": "deepseek",
+      "phase": 2,
+      "mode": [
+        "responses-api",
+        "anthropic-api",
+        "qualified-harness"
+      ],
+      "priority": "P0",
+      "priorityRank": 30
+    },
+    {
+      "id": "zai-glm",
+      "phase": 2,
+      "mode": [
+        "pi-coding-agent",
+        "qualified-harness"
+      ],
+      "priority": "P0",
+      "priorityRank": 35
+    },
+    {
+      "id": "qwen-code",
+      "phase": 2,
+      "mode": [
+        "process",
+        "headless-ci",
+        "sdk"
+      ],
+      "priority": "P0",
+      "priorityRank": 30
+    },
+    {
+      "id": "minimax",
+      "phase": 2,
+      "mode": [
+        "qualified-harness",
+        "openhands"
+      ],
+      "priority": "P0",
+      "priorityRank": 40
+    },
+    {
+      "id": "hermes",
+      "phase": 2,
+      "mode": [
+        "gateway",
+        "process"
+      ],
+      "priority": "P1",
+      "priorityRank": 50
+    },
+    {
+      "id": "openhands",
+      "phase": 2,
+      "mode": [
+        "agent-server"
+      ],
+      "priority": "P1",
+      "priorityRank": 50
+    },
+    {
+      "id": "github-copilot",
+      "phase": 3,
+      "mode": [
+        "issue-pr"
+      ],
+      "priority": "P2",
+      "priorityRank": 80
+    },
+    {
+      "id": "jules",
+      "phase": 3,
+      "mode": [
+        "session-api"
+      ],
+      "priority": "P2",
+      "priorityRank": 85
+    },
+    {
+      "id": "manus",
+      "phase": 3,
+      "mode": [
+        "export-import-capsule"
+      ],
+      "priority": "P2",
+      "priorityRank": 90
+    }
+  ],
+  "sourcePools": {
+    "domestic": {
+      "displayName": "Domestic",
+      "members": [
+        "codex",
+        "claude-code",
+        "grok-build",
+        "gemini-cli",
+        "perplexity"
+      ],
+      "note": "Perplexity defaults to research, evidence, and provider routing; mutation requires a separate qualified coding harness grant."
+    },
+    "chinaOpen": {
+      "displayName": "China / open",
+      "members": [
+        "kimi-code",
+        "deepseek",
+        "zai-glm",
+        "qwen-code",
+        "minimax"
+      ],
+      "note": "Provider origin, endpoint jurisdiction, harness license, model license, and weight availability are recorded separately."
+    },
+    "routingFields": [
+      "capability",
+      "verified-performance",
+      "cost",
+      "latency",
+      "data-residency",
+      "egress-policy",
+      "model-license"
+    ]
+  },
+  "spendClasses": {
+    "SWARM": {
+      "pattern": "multiple-inexpensive-or-self-hosted-workers",
+      "verification": "deterministic-aggregation-plus-cheap-or-sampled-review",
+      "typicalWork": [
+        "indexing",
+        "discovery",
+        "boilerplate",
+        "documentation",
+        "test-generation",
+        "lint-fixes",
+        "classification",
+        "small-refactors",
+        "low-risk-backlog"
+      ]
+    },
+    "STANDARD": {
+      "pattern": "one-best-fit-worker-plus-independent-reviewer",
+      "verification": "independent-evidence-verifier",
+      "typicalWork": [
+        "bounded-features",
+        "ordinary-bug-fixes",
+        "internal-tools",
+        "normal-pull-requests"
+      ]
+    },
+    "FLAGSHIP": {
+      "pattern": "top-eligible-builder-plus-top-independent-verifier",
+      "verification": "flagship-independent-verification-and-full-evidence",
+      "typicalWork": [
+        "public-output",
+        "customer-facing-output",
+        "security",
+        "authentication",
+        "payments",
+        "releases",
+        "migrations",
+        "high-blast-radius",
+        "executive-demos",
+        "scrutinized-work"
+      ]
+    },
+    "escalationTriggers": [
+      "public-exposure",
+      "regulated-or-sensitive-data",
+      "authentication-payment-or-security-code",
+      "destructive-migration",
+      "broad-dependency-impact",
+      "low-test-coverage",
+      "uncertain-evidence",
+      "repeated-failure",
+      "cross-repository-mutation",
+      "human-important-flag"
+    ],
+    "downgradeAuthority": "policy-or-human-only"
+  },
+  "routingTelemetry": [
+    "cost-per-verified-change-by-spend-class",
+    "swarm-containment-rate",
+    "flagship-spend-ratio",
+    "escalation-rate-by-trigger",
+    "escalation-precision",
+    "verification-failure-rate-by-provider-model-and-harness",
+    "latency-to-verified-pull-request",
+    "quality-floor-breaches"
+  ],
+  "mvp": {
+    "demo": "A low-risk maintenance issue routes to inexpensive Swarm capacity from either source pool; a public or security-sensitive issue routes to the Flagship class with a top builder and independent top verifier. Both use the same evidence contract and protected pull-request path.",
+    "workstreams": [
+      "control",
+      "git",
+      "adapters",
+      "spend-router",
+      "escalation-policy",
+      "evals",
+      "task-graph",
+      "context",
+      "policy",
+      "evidence",
+      "console"
+    ],
+    "productionBlockers": [
+      "short-lived-credentials",
+      "protected-branch-and-merge-policy",
+      "independent-evidence-verification",
+      "idempotent-external-actions",
+      "durable-state-recovery",
+      "sandbox-isolation",
+      "prompt-injection-fixtures",
+      "secret-exfiltration-fixtures"
+    ]
+  },
+  "milestones": [
+    {
+      "id": "M1",
+      "days": "1-10",
+      "name": "Contracts and control skeleton",
+      "outcome": "ADRs, threat model, JSON schemas, GitHub App, durable task ledger, legal/name screen"
+    },
+    {
+      "id": "M2",
+      "days": "11-30",
+      "name": "Protected-PR vertical slice",
+      "outcome": "Worktrees, three builders (two Domestic + one Swarm/vLLM), Turborepo affected graph, Sourcebot snapshot, Evidence Package on a protected PR"
+    },
+    {
+      "id": "M3",
+      "days": "31-55",
+      "name": "Isolation, grants, spend classes",
+      "outcome": "Sandbox, OIDC, attestations, capability grants, SWARM/STANDARD/FLAGSHIP router, ride-along hooks (no Jarvis product yet)"
+    },
+    {
+      "id": "M4",
+      "days": "56-75",
+      "name": "Federation and skill quarantine",
+      "outcome": "workspace.manifest.yaml hydration, state capsules, A2A, skill promotion, four-field identity on every attempt"
+    },
+    {
+      "id": "M5",
+      "days": "76-90",
+      "name": "Pilot telemetry and release path",
+      "outcome": "Cloud/export adapters, merge queue, SBOM/provenance, operator docs, cost-per-verified-change dashboard"
+    }
+  ],
+  "acceptanceGates": [
+    "every mutating tool call references an active capability grant",
+    "concurrent workers cannot cross workspace, secret, process, or cache boundaries",
+    "an independent verifier can rehydrate immutable source and reproduce required checks",
+    "duplicate events cannot create duplicate branches, PRs, deployments, or external writes",
+    "issue-to-release trace is unbroken",
+    "generated, executed, verified, merged, and deployed remain distinct statuses",
+    "a builder can be removed without changing shared task, policy, or evidence contracts",
+    "service restart does not lose task state and ambiguous effects become BLOCKED",
+    "authority and supply-chain red-team fixtures pass"
+  ],
+  "marketVerdict": {
+    "exactProductExists": false,
+    "exactPublicNameCollisionFound": true,
+    "legalClearanceComplete": false,
+    "closestAnalogues": [
+      "Conductor",
+      "GitHub agent surfaces",
+      "Factory",
+      "OpenHands",
+      "Vibe Kanban",
+      "JarvisBench",
+      "vLLM"
+    ],
+    "coreWhitespace": [
+      "cross-vendor normalization",
+      "deterministic least-privilege authority",
+      "repository-plus-state portability",
+      "evidence convergence and independent verification",
+      "multi-builder patch comparison and governed promotion"
+    ]
+  },
+  "namingStandard": {
+    "id": "four-field-model-identity",
+    "appliesTo": [
+      "builder.provider",
+      "builder.model",
+      "execution.endpoint",
+      "weights"
+    ],
+    "fields": [
+      {
+        "id": "providerOrigin",
+        "meaning": "company / legal origin of the service (e.g. OpenAI, Moonshot, Alibaba, xAI)"
+      },
+      {
+        "id": "endpointJurisdiction",
+        "meaning": "region of the API or GPU box that actually ran the tokens"
+      },
+      {
+        "id": "modelLicense",
+        "meaning": "license of the weights or API terms; hosted \u2260 open"
+      },
+      {
+        "id": "weightAvailability",
+        "meaning": "api-only | downloadable-weights | self-hosted-image"
+      }
+    ],
+    "alsoRecordSeparately": [
+      "harnessLicense",
+      "dataRetentionPolicy",
+      "adapterId"
+    ],
+    "rule": "Pool membership is not quality and not authority. All four fields are required on every attempt."
+  },
+  "brandKit": {
+    "schemaVersion": "1",
+    "$schema": "https://schemas.turbopro.dev/brand-kit.v1.schema.json",
+    "brand": {
+      "canonicalName": "TurboFlow MonoRepo",
+      "shortName": "TurboFlow",
+      "formerName": "TurboPro MonoRepo",
+      "repositoryName": "turboflow-monorepo",
+      "category": "Governed AI Software Engineering Runtime",
+      "tagline": "Move Fast. Prove Everything.",
+      "descriptor": "Build \u2192 Verify \u2192 Prove \u2192 Promote",
+      "shortDescription": "A governed AI engineering runtime that turns autonomous code generation into independently verified, evidence-backed software delivery."
+    },
+    "logo": {
+      "wordmark": "TurboFlow",
+      "monogram": "TF",
+      "compactMark": "TF\u25b6",
+      "smallestIcon": "\u25b6\u2502",
+      "concept": "Controlled forward execution through an independent verification gate",
+      "lockupRaster": "assets/logo-lockup.png",
+      "markSvg": "assets/mark.svg",
+      "wordmarkSvg": "assets/logo.svg",
+      "faviconSvg": "assets/favicon.svg"
+    },
+    "colors": {
+      "surface": {
+        "canvas": "#09090B",
+        "panel": "#111318",
+        "raised": "#181B22",
+        "border": "#2A2F3A"
+      },
+      "foreground": {
+        "primary": "#F4F4F5",
+        "secondary": "#A1A1AA",
+        "muted": "#71717A"
+      },
+      "brand": {
+        "primary": "#7C3AED",
+        "active": "#8B5CF6",
+        "execution": "#00D4FF"
+      },
+      "semantic": {
+        "verified": "#22C55E",
+        "blocked": "#F59E0B",
+        "failed": "#EF4444",
+        "evidence": "#38BDF8"
+      },
+      "gradient": "linear-gradient(100deg, #7C3AED 0%, #8B5CF6 38%, #00D4FF 100%)"
+    },
+    "typography": {
+      "display": "Inter Tight",
+      "interface": "Inter",
+      "technical": "JetBrains Mono"
+    },
+    "voice": {
+      "attributes": [
+        "precise",
+        "technical",
+        "deterministic",
+        "evidence-driven",
+        "concise"
+      ]
+    },
+    "architectureSpine": [
+      "GitHub owns code and review",
+      "The ledger owns runtime truth",
+      "Grants own authority",
+      "Schemas own interoperability",
+      "Evidence owns promotion",
+      "Adapters remain replaceable"
+    ],
+    "verbs": [
+      "BUILD",
+      "GRANT",
+      "EXECUTE",
+      "VERIFY",
+      "PROVE",
+      "PROMOTE",
+      "BLOCK",
+      "REVOKE",
+      "REPLAY",
+      "INSPECT"
+    ],
+    "runtimeStates": [
+      "QUEUED",
+      "GRANTED",
+      "RUNNING",
+      "EVIDENCE_READY",
+      "VERIFYING",
+      "PASS",
+      "BLOCKED",
+      "FAIL",
+      "PROMOTABLE",
+      "PROMOTED",
+      "REVOKED"
+    ],
+    "forbiddenMarks": [
+      "robot heads",
+      "brains",
+      "sparkles",
+      "circuit-board brains",
+      "infinity loops",
+      "chat bubbles",
+      "glowing orbs",
+      "generic hexagonal AI logos"
+    ],
+    "nameCollisions": {
+      "exactProductExists": false,
+      "exactPublicNameCollisionFound": true,
+      "legalClearanceComplete": false,
+      "hits": [
+        {
+          "name": "TurboFlow",
+          "url": "https://turboflow.xyz/",
+          "category": "on-chain perps / prediction markets"
+        },
+        {
+          "name": "Turbo Flow v4.0",
+          "url": "https://www.turboflow.online/",
+          "category": "agentic development environment \u2014 closest category collision"
+        },
+        {
+          "name": "TurboFlow",
+          "url": "https://github.com/turbo-sim/turboflow",
+          "category": "axial turbine meanline modelling"
+        },
+        {
+          "name": "CrawfordTech TurboFlow",
+          "url": "https://crawfordtech.com/products/turboflow/",
+          "category": "printstream processing"
+        },
+        {
+          "name": "TurboFlow Rails",
+          "url": "https://github.com/Nickiam7/TurboFlow",
+          "category": "Hotwire page transitions"
+        }
+      ],
+      "disambiguator": "Always ship the full name TurboFlow MonoRepo. Never TurboFlow alone in public."
+    }
+  },
+  "planes": {
+    "worker": "replaceable builder adapters",
+    "control": "TurboPro grant / ledger / evidence / spend / merge",
+    "attention": "Jarvis-style ride-along (not v0)",
+    "inference": "vLLM or vendor API behind OpenAI-compatible base_url"
+  },
+  "integrationRegister": {
+    "vllm": {
+      "role": "self-hosted inference for inexpensive or China/open Swarm worker capacity",
+      "docs": "https://docs.vllm.ai/en/latest/",
+      "repo": "vllm-project/vllm",
+      "fork": "proclean808/vllm",
+      "slot": "infra/runners",
+      "provides": [
+        "openai-compatible-api",
+        "anthropic-messages-api",
+        "tool-calling",
+        "structured-outputs",
+        "continuous-batching"
+      ],
+      "not": [
+        "control-plane",
+        "adapter",
+        "grant",
+        "evidence-verifier"
+      ],
+      "firstUse": "SWARM workers on self-hosted Qwen/DeepSeek; FLAGSHIP stays on vendor APIs until qualified",
+      "isNot": [
+        "agent",
+        "model",
+        "workflow-engine",
+        "verifier",
+        "authority"
+      ],
+      "servingConfigRef": "vllmServingConfig",
+      "fingerprintRef": "servingFingerprint"
+    },
+    "jarvisBench": {
+      "role": "attention-coordination layer between humans and running workers",
+      "arxiv": "https://arxiv.org/abs/2608.14870",
+      "precursor": "https://arxiv.org/abs/2607.16610",
+      "authors": [
+        "Chen Chen",
+        "Zhehuai Chen"
+      ],
+      "affiliation": "NVIDIA",
+      "slot": "apps/console ride-along \u2014 after vertical slice",
+      "evaluates": [
+        "user-initiated questions about ongoing work",
+        "agent-solicited human judgment"
+      ],
+      "not": [
+        "Build Envelope",
+        "Evidence Package",
+        "spend class",
+        "SLSA"
+      ],
+      "v0": false
+    },
+    "recoveredLast72h": {
+      "owner": "proclean808",
+      "forks": [
+        "llama.cpp",
+        "ollama",
+        "vllm",
+        "exo",
+        "sourcebot",
+        "zoekt",
+        "sourcegraph-public-snapshot",
+        "turborepo",
+        "next-forge",
+        "autopilot",
+        "clawhub",
+        "openclaw",
+        "agentskills",
+        "A2A",
+        "modelcontextprotocol",
+        "hermes-agent",
+        "nx",
+        "bit",
+        "strapi",
+        "cli"
+      ],
+      "note": "Upstream copies for study. Not the product. Product repo is still uncreated: proclean808/factory or proclean808/turbopro."
+    }
+  },
+  "adrsAddedIn011": [
+    {
+      "id": "ADR-014",
+      "decision": "vLLM is a replaceable inference runtime behind OpenAI-compatible base_url; it is not an adapter and not authority."
+    },
+    {
+      "id": "ADR-015",
+      "decision": "JarvisBench-style attention coordination is a console multiplier after the protected-PR vertical slice; it does not gate merge."
+    },
+    {
+      "id": "ADR-016",
+      "decision": "Every attempt records the four-field model identity: providerOrigin, endpointJurisdiction, modelLicense, weightAvailability."
+    }
+  ],
+  "servingFingerprint": {
+    "why": "The same Hugging Face id behaves differently across weights, tokenizer, quantization, precision, parallelism, and sampling. Evidence must pin the serving stack, not the marketing name.",
+    "required": [
+      "engine",
+      "engineVersion",
+      "modelId",
+      "revisionOrWeightDigest",
+      "tokenizerId",
+      "tokenizerRevision",
+      "quantization",
+      "dtype",
+      "tensorParallelSize",
+      "pipelineParallelSize",
+      "maxModelLen",
+      "sampling",
+      "toolCallParser",
+      "structuredOutputBackend",
+      "baseUrlHostDigest"
+    ],
+    "samplingRequired": [
+      "temperature",
+      "top_p",
+      "top_k",
+      "seed",
+      "max_tokens"
+    ],
+    "engineEnum": [
+      "vllm",
+      "vendor-api",
+      "llama.cpp",
+      "ollama",
+      "sglang",
+      "trt-llm",
+      "unknown"
+    ],
+    "notAuthority": true
+  },
+  "vllmServingConfig": {
+    "$id": "turbopro.vllmServingConfig.v1",
+    "commandTemplate": "vllm serve {modelId} --revision {revision} --quantization {quantization} --dtype {dtype} --tensor-parallel-size {tp} --max-model-len {maxModelLen} --enable-auto-tool-choice --tool-call-parser {toolCallParser} --structured-outputs-config.backend {structuredOutputBackend}",
+    "defaults": {
+      "engine": "vllm",
+      "dtype": "auto",
+      "quantization": "none",
+      "tensorParallelSize": 1,
+      "pipelineParallelSize": 1,
+      "toolCallParser": "hermes",
+      "structuredOutputBackend": "xgrammar",
+      "gpuMemoryUtilization": 0.9
+    },
+    "evidencePath": "evidencePackage.servingFingerprint",
+    "role": "self-hosted inference for inexpensive or China/open Swarm workers",
+    "isNot": [
+      "agent",
+      "model",
+      "workflow-engine",
+      "verifier",
+      "authority"
+    ]
+  },
+  "recordSchema": {
+    "id": "turbopro.record.v1",
+    "aliases": {
+      "task": [
+        "job",
+        "mission",
+        "issue"
+      ],
+      "attempt": [
+        "run",
+        "try",
+        "replay"
+      ],
+      "grant": [
+        "capabilityGrant",
+        "lease",
+        "authority"
+      ],
+      "builder": [
+        "adapter",
+        "worker",
+        "harness"
+      ],
+      "verifier": [
+        "independentVerifier",
+        "reviewer"
+      ],
+      "envelope": [
+        "buildEnvelope",
+        "request"
+      ],
+      "evidence": [
+        "evidencePackage",
+        "bundle"
+      ],
+      "spendClass": [
+        "serviceClass",
+        "tier"
+      ],
+      "pool": [
+        "sourcePool"
+      ],
+      "serving": [
+        "servingFingerprint",
+        "runtimeFingerprint",
+        "vllmConfig"
+      ]
+    },
+    "defaults": {
+      "schemaVersion": "1",
+      "spendClass": "STANDARD",
+      "unknownPolicy": "fail-closed-no-blind-retry",
+      "skillVersion": null,
+      "skillVersionForbidden": [
+        "latest",
+        "*"
+      ],
+      "engine": "vendor-api",
+      "quantization": "none",
+      "tensorParallelSize": 1,
+      "downgradeAuthority": "policy-or-human-only",
+      "attentionLayer": "off"
+    },
+    "nullMeans": {
+      "skillVersion": "no skill attached; not latest"
+    }
+  },
+  "adapterPriorityRule": "Lower rank ships first. Phase 1 Domestic P0 (10-25) before China/open (30-40). Hermes/OpenHands 50. Copilot/Jules/Manus 80-90. Rank is integration order, not quality.",
+  "ninetyDayPlanName": "Protected-PR vertical slice then federation (M1-M5)",
+  "adrsAddedIn012": [
+    {
+      "id": "ADR-017",
+      "decision": "Every Evidence Package includes a servingFingerprint. Model id alone is insufficient."
+    },
+    {
+      "id": "ADR-018",
+      "decision": "recordSchema aliases are documentation only; persisted records use canonical keys (task, attempt, grant, builder, evidence, spendClass)."
+    }
+  ],
+  "hashing": {
+    "canonicalization": "RFC 8785 JSON Canonicalization Scheme (JCS)",
+    "digest": "sha256:<lowercase-hex>",
+    "includeSchemaVersion": true,
+    "workspaceManifest": "parse YAML -> validate schema -> canonicalize JSON -> sign; never sign raw YAML bytes",
+    "attemptDigest": "H(canonicalTask || immutableSource || grant || builder || servingFingerprint)",
+    "verifierRecomputes": true
+  },
+  "verifierIndependence": {
+    "SWARM": {
+      "mustDiffer": [
+        "grantId"
+      ],
+      "aggregation": "deterministic"
+    },
+    "STANDARD": {
+      "mustDiffer": [
+        "adapterDeploymentId",
+        "grantId"
+      ]
+    },
+    "FLAGSHIP": {
+      "mustDiffer": [
+        "adapterDeploymentId",
+        "grantId",
+        "executionEnvironmentId"
+      ],
+      "shouldDiffer": [
+        "providerOrigin",
+        "baseUrlHostDigest"
+      ]
+    },
+    "builderCannotSubmitOwnVerifierResult": true
+  },
+  "m2Scope": {
+    "include": [
+      "GitHub App + webhook ingest",
+      "one repository and one isolated worktree per attempt",
+      "two process adapters plus one vLLM-backed Swarm adapter",
+      "path-scoped grant enforcement",
+      "Turborepo affected graph capture",
+      "content-addressed Evidence Package manifest",
+      "independent replay verifier",
+      "protected PR only after signed verifier PASS"
+    ],
+    "defer": [
+      "cross-provider cloud export adapters",
+      "full federated multi-repo hydration",
+      "full adapter matrix / ACP",
+      "enterprise policy language",
+      "polyglot executor",
+      "browser traces / SBOM on every task",
+      "flagship verifier marketplace",
+      "merge queue and production deploy"
+    ]
+  },
+  "implementationOrder": [
+    "parse handoff as instance; schemas live under packages/contracts/schemas",
+    "canonicalization, validation, digest, sign, append-only ledger",
+    "GitHub App webhooks with idempotency + commit pinning",
+    "one process adapter + verifier before a second adapter",
+    "protected PR only after signed PASS",
+    "vLLM Swarm adapter last in M2 \u2014 fingerprint recorded, no extra authority"
+  ],
+  "spine": "GitHub owns code and review; the ledger owns runtime truth; grants own authority; schemas own interoperability; evidence owns promotion; adapters remain replaceable."
+}

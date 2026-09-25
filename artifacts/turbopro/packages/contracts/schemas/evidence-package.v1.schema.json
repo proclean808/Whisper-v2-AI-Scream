@@ -1,0 +1,616 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.turbopro.dev/evidence-package.v1.schema.json",
+  "title": "TurboPro Evidence Package Manifest v1",
+  "description": "Manifest of immutable blobs. Logs/patches/SBOMs live in CAS; this file stores only digests.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "attemptId",
+    "grantId",
+    "builderSubject",
+    "workspaceManifestDigest",
+    "servingFingerprintDigest",
+    "fourFieldModelIdentity",
+    "blobs",
+    "verifierResultDigest"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1"
+    },
+    "taskId": {
+      "type": "string"
+    },
+    "attemptId": {
+      "type": "string"
+    },
+    "grantId": {
+      "type": "string"
+    },
+    "builderSubject": {
+      "type": "object",
+      "required": [
+        "adapterId",
+        "deploymentId"
+      ],
+      "properties": {
+        "adapterId": {
+          "type": "string"
+        },
+        "deploymentId": {
+          "type": "string"
+        }
+      }
+    },
+    "workspaceManifestDigest": {
+      "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+    },
+    "servingFingerprintDigest": {
+      "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+    },
+    "fourFieldModelIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "providerOrigin",
+        "endpointJurisdiction",
+        "modelLicense",
+        "weightAvailability"
+      ],
+      "properties": {
+        "providerOrigin": {
+          "type": "string"
+        },
+        "endpointJurisdiction": {
+          "type": "string"
+        },
+        "modelLicense": {
+          "type": "string"
+        },
+        "weightAvailability": {
+          "enum": [
+            "api-only",
+            "downloadable-weights",
+            "self-hosted-image"
+          ]
+        }
+      }
+    },
+    "blobs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eventStream",
+        "toolReceipts",
+        "commandReceipts",
+        "exitCodes",
+        "changedFileManifest",
+        "patch",
+        "testResults",
+        "artifactDigests",
+        "environmentDigest",
+        "instructionDigests",
+        "redactionReport",
+        "costAndLatency"
+      ],
+      "properties": {
+        "eventStream": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "toolReceipts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "commandReceipts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "exitCodes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "changedFileManifest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "patch": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "testResults": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "artifactDigests": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "environmentDigest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "instructionDigests": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "redactionReport": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "costAndLatency": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "screenshots": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "browserTrace": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "sbom": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "provenanceAttestation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        },
+        "deploymentReceipt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "digest",
+            "mediaType",
+            "byteSize",
+            "retentionClass"
+          ],
+          "properties": {
+            "digest": {
+              "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+            },
+            "mediaType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retentionClass": {
+              "enum": [
+                "audit",
+                "ephemeral",
+                "restricted"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "verifierResultDigest": {
+      "$ref": "https://schemas.turbopro.dev/defs/digest.v1.schema.json"
+    }
+  }
+}

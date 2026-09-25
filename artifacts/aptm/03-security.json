@@ -1,0 +1,22 @@
+{
+  "boundaries": ["untrusted executor output", "trusted aptm daemon + git hooks", "trusted GitHub", "trusted CI reusable workflow"],
+  "grok_sandbox": "outside all boundaries — may not hold the repo",
+  "threats": [
+    { "id": "T1", "name": "two writers", "control": "exclusive lease" },
+    { "id": "T2", "name": "secrets read", "control": "deny_paths, no .env in git" },
+    { "id": "T3", "name": "unpinned skill", "control": "require_pin" },
+    { "id": "T4", "name": "MCP RCE", "control": "MCP allowlist" },
+    { "id": "T5", "name": "prompt injection via skill", "control": "skills are code, review + pin" },
+    { "id": "T6", "name": "attribution wash", "control": "commit trailers + SLSA source track" },
+    { "id": "T7", "name": "build != reviewed tree", "control": "github attestations L2/L3" },
+    { "id": "T8", "name": "vendor disk confusion", "control": "GitHub is source of truth" },
+    { "id": "T9", "name": "hidden history", "control": "branch protection, no lease on main" },
+    { "id": "T10", "name": "dependency confusion", "control": "pnpm overrides + CI" }
+  ],
+  "rejected": [
+    "covert airlock",
+    "flag-free history",
+    "Manus triangulation to hide writes",
+    "Grok VM as factory disk"
+  ]
+}
